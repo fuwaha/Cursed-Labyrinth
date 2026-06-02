@@ -1,0 +1,157 @@
+using UnityEngine;
+using UnityEngine.AI;
+using Cysharp.Threading.Tasks;
+
+public class Kao : MonoBehaviour
+{
+    private PlayerDetector playerDetector;
+    private NavMeshAgent agent;
+    private float GoingNextPointTime = 0f;
+
+    [SerializeField] private float speed;
+    [SerializeField] private float chaseSpeed;
+    [SerializeField] private float chaseTime;
+    private SettingEntity settingEntity;
+    public void PleaseSettingEntity(SettingEntity setting)
+    {
+        settingEntity = setting;
+    }
+
+    private float dist; 
+
+    private bool isLosingPlayer;
+
+    private enum State
+    {
+        Idle,
+        Move,
+        Chase,
+        Stop,
+    }
+
+    private State state;
+
+    void OnEnable()
+    {
+        GameManager.Instance.ReSpawn += ReStartMoving;
+    }
+
+    void OnDisable()
+    {
+        GameManager.Instance.ReSpawn -= ReStartMoving;
+    }
+
+    void Start()
+    {
+        state = State.Idle;
+        agent = GetComponent<NavMeshAgent>();
+        playerDetector = GetComponent<PlayerDetector>();
+
+        agent.obstacleAvoidanceType =
+            ObstacleAvoidanceType.NoObstacleAvoidance;
+
+        agent.speed = speed;
+    }
+
+    void Update()
+    {
+        if (state == State.Stop) return;
+
+        bool isPlayerInSight =
+            playerDetector.isPlayerInSight(transform, out dist);
+
+        //Debug.Log("dist:" + dist);
+
+        switch (state)
+        {
+            case State.Idle:
+                GoingNextPointTime = 0f;
+                if (isPlayerInSight)
+                {
+                    StartChase();
+                    return;
+                }
+
+                MoveRandomPoint();
+                break;
+
+            case State.Move:
+                if (isPlayerInSight)
+                {
+                    StartChase();
+                    return;
+                }
+
+                GoingNextPointTime += Time.deltaTime;
+
+                if ((!agent.pathPending &&
+                    agent.remainingDistance <= agent.stoppingDistance) ||
+                    GoingNextPointTime >= 120f)
+                {
+                    state = State.Idle;
+                }
+                break;
+
+            case State.Chase:
+                playerDetector.ChasePlayer(transform, agent);
+                
+                if (dist <= 1.5f)
+                {
+                    GameManager.Instance.OnGameOver();
+                    dist = 1000;
+                    state = State.Stop;
+                }
+
+                if (!isPlayerInSight && !isLosingPlayer)
+                {
+                    LostPlayerAsync();
+                }
+                break;
+        }
+    }
+
+    private void MoveRandomPoint()
+    {
+        Transform nextMovePoint =
+            settingEntity.GetNextMovePoint();
+
+        if (nextMovePoint == null)
+            return;
+
+        agent.speed = speed;
+        agent.SetDestination(nextMovePoint.position);
+
+        state = State.Move;
+    }
+
+    private void StartChase()
+    {
+        state = State.Chase;
+        agent.speed = chaseSpeed;
+    }
+
+    private void ReStartMoving()
+    {
+        state = State.Idle;
+    }
+
+    private async void LostPlayerAsync()
+    {
+        isLosingPlayer = true;
+
+        await UniTask.Delay(
+            System.TimeSpan.FromSeconds(chaseTime));
+
+        // 途中でまた見つけたら追跡継続
+        if (playerDetector.isPlayerInSight(transform,out dist))
+        {
+            isLosingPlayer = false;
+            return;
+        }
+
+        agent.speed = speed;
+        state = State.Idle;
+
+        isLosingPlayer = false;
+    }
+}
