@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u3042\u306A\u305F\u306E\u9B42\u306F\u89E3\u653E\u3055\u308C\u305F"
+  m_text: "\u8FF7\u5BAE\u304B\u3089\u629C\u3051\u51FA\u3057\u305F"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 198aa2aa8fb19c543952c9bb68a3bcff, type: 2}
   m_sharedMaterial: {fileID: -8274200416054329559, guid: 198aa2aa8fb19c543952c9bb68a3bcff, type: 2}
@@ -831,7 +831,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &514882432
 RectTransform:
   m_ObjectHideFlags: 0
@@ -943,7 +943,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &557132023
 RectTransform:
   m_ObjectHideFlags: 0

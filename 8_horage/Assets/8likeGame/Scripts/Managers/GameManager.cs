@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
-using System.Threading.Tasks;
-using Cysharp.Threading.Tasks;
 public class GameManager : MonoBehaviour
 {
     public enum GameMode
@@ -81,14 +79,12 @@ public class GameManager : MonoBehaviour
     //--------Managers-----------//
     [SerializeField] private SceneController sceneContoller;
     [SerializeField] private StageManager stageManager;
-    [SerializeField] private PlayerManager playerManager;
     [SerializeField] private InputController inputController;
     [SerializeField] private UIManager uiManager;
     [SerializeField] private AudioManager audioManager;
     public static GameManager Instance { get; private set; }
     public SceneController _sceneContoller { get; private set; }
     public StageManager _stageManager { get; private set; }
-    public PlayerManager _playerManager { get; private set; }
     public InputController _inputController { get; private set; }
     public UIManager _uiManager { get; private set; }
     public AudioManager _audioManager { get; private set; }
@@ -107,7 +103,6 @@ public class GameManager : MonoBehaviour
 
         _sceneContoller = sceneContoller;
         _stageManager = stageManager;
-        _playerManager = playerManager;
         _inputController = inputController;
         _uiManager = uiManager;
         _audioManager = audioManager;
@@ -179,7 +174,7 @@ public class GameManager : MonoBehaviour
     }
 
     //------------------シーン読み込みごとの初期化、開放------------------//
-    private async void GameSetup(Scene scene, LoadSceneMode mode)
+    private void GameSetup(Scene scene, LoadSceneMode mode)
     {
         if (GetGameMode() == GameMode.Release)
         {
@@ -204,7 +199,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private async void GameRefresh(Scene scene)
+    private void GameRefresh(Scene scene)
     {
         // if (GetGameMode() == GameMode.Debug) return;
 

@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -72,6 +71,8 @@ namespace _8likeGame.Scripts.Player
             _PlayerinputAction.Disable();
             _GlobalAction.Disable();
             inputController.UIActionEnable();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         //ポーズ中のインプット制御
@@ -80,6 +81,8 @@ namespace _8likeGame.Scripts.Player
             _PlayerinputAction.Disable();
             _GlobalAction.Enable();
             inputController.UIActionEnable();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         //InGame中のインプット制御
@@ -88,6 +91,8 @@ namespace _8likeGame.Scripts.Player
             _PlayerinputAction.Enable();
             _GlobalAction.Enable();
             inputController.UIActionDisable();
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
 
         private void Update()

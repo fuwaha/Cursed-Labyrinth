@@ -34,11 +34,13 @@ public class Kao : MonoBehaviour
     void OnEnable()
     {
         GameManager.Instance.ReSpawn += ReStartMoving;
+        GameManager.Instance.GameOver += PlayerEated;
     }
 
     void OnDisable()
     {
         GameManager.Instance.ReSpawn -= ReStartMoving;
+        GameManager.Instance.GameOver -= PlayerEated;
     }
 
     void Start()
@@ -98,14 +100,16 @@ public class Kao : MonoBehaviour
                 if (dist <= 1.5f)
                 {
                     GameManager.Instance.OnGameOver();
-                    dist = 1000;
-                    state = State.Stop;
                 }
 
                 if (!isPlayerInSight && !isLosingPlayer)
                 {
                     LostPlayerAsync();
                 }
+                break;
+
+            case State.Stop:
+                agent.ResetPath();
                 break;
         }
     }
@@ -122,6 +126,12 @@ public class Kao : MonoBehaviour
         agent.SetDestination(nextMovePoint.position);
 
         state = State.Move;
+    }
+
+    private void PlayerEated()
+    {
+        dist = 1000;
+        state = State.Stop;
     }
 
     private void StartChase()

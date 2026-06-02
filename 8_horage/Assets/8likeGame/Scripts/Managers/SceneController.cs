@@ -11,21 +11,21 @@ public class SceneController : MonoBehaviour
         (Scene scene, LoadSceneMode mode) => isSceneLoading = false;
     }
 
-    public async void LoadLoadingScene()
+    public void LoadLoadingScene()
     {
         if (isSceneLoading) return;
         SceneManager.LoadScene("Loading");
         isSceneLoading = true;
     }
 
-    public async void LoadInGameScene()
+    public void LoadInGameScene()
     {
         if (isSceneLoading) return;
         SceneManager.LoadScene("InGame");
         isSceneLoading = true;
     }
 
-    public async void LoadTitleScene()
+    public void LoadTitleScene()
     {
         if (isSceneLoading) return;
         SceneManager.LoadScene("Title");

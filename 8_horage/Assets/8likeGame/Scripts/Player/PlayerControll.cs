@@ -47,7 +47,7 @@ namespace _8likeGame.Scripts.Player
             if (isSprinting && isMoving && !playerStatus.IsExhausted)
             {
                 playerStatus.running();
-                move *= _moveSpeed + _SprintMoveSpeed;
+                move *= _SprintMoveSpeed;
             }
             else if (!isSprinting || !isMoving)
             {

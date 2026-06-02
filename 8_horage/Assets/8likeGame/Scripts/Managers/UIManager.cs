@@ -28,12 +28,12 @@ public class UIManager : MonoBehaviour
     }
 
     //UIをトリガーとすることが多いため、ボタン関係などで使用
-    public async void FadeOut()
+    public void FadeOut()
     {
         fadeAnimator.SetTrigger("FadeOut");
     }
     //シーンの始まりで使うことが多いため、GameManagerで使用
-    public async void FadeIn()
+    public void FadeIn()
     {
         fadeAnimator.SetTrigger("FadeIn");
     }

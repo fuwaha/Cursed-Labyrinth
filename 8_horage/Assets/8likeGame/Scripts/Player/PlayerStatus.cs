@@ -12,13 +12,17 @@ public class PlayerStatus : MonoBehaviour
     [SerializeField] private float RecoverStrength;
     [SerializeField] private LayerMask SafeZoneLayer;
     [SerializeField] private float Strength;
+    [SerializeField] private Animator PlayerDetectAnimation;
     public float GetStrength() => Strength;
     public bool IsExhausted => Strength <= 0;
     public bool OnSafeZone { get; private set; } = true;
     public static event Action<Transform> ReturnPlayerTransform;
     public event Action OnStrengthChenged;
-    private void OnReturnTransform() => ReturnPlayerTransform?.Invoke(transform);
-
+    private void OnReturnTransform()
+    {
+        PlayerDetectAnimation.SetTrigger("Detect");
+        ReturnPlayerTransform?.Invoke(transform);
+    }
     void OnEnable()
     {
         PlayerDetector.PlayerInSight += OnReturnTransform;
@@ -32,11 +36,6 @@ public class PlayerStatus : MonoBehaviour
     void Start()
     {
         Strength = MaxStrength;
-    }
-
-    void Update()
-    {
-        Debug.Log(OnSafeZone);
     }
 
     void OnTriggerEnter(Collider other)
