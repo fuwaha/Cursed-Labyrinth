@@ -6,6 +6,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Animator fadeAnimator;
     [SerializeField] private Image fadeImage;
     public event Action fadeEndEvent;
+    public void ClearFadeEndEvent() => fadeEndEvent = null;
     public event Action UpdateScrollSensitivity;
 
     // マウス感度保存用の変数や関数

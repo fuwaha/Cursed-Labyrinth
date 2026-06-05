@@ -12,6 +12,8 @@ public class Kao : MonoBehaviour
     [SerializeField] private float chaseSpeed;
     [SerializeField] private float chaseTime;
     private SettingEntity settingEntity;
+
+    private bool isPlayerInSight;
     public void PleaseSettingEntity(SettingEntity setting)
     {
         settingEntity = setting;
@@ -59,15 +61,13 @@ public class Kao : MonoBehaviour
     {
         if (state == State.Stop) return;
 
-        bool isPlayerInSight =
-            playerDetector.isPlayerInSight(transform, out dist);
-
         //Debug.Log("dist:" + dist);
 
         switch (state)
         {
             case State.Idle:
                 GoingNextPointTime = 0f;
+                isPlayerInSight = playerDetector.isPlayerInSight(transform, out dist);
                 if (isPlayerInSight)
                 {
                     StartChase();
@@ -78,6 +78,7 @@ public class Kao : MonoBehaviour
                 break;
 
             case State.Move:
+                isPlayerInSight = playerDetector.isPlayerInSight(transform, out dist);
                 if (isPlayerInSight)
                 {
                     StartChase();
@@ -95,6 +96,7 @@ public class Kao : MonoBehaviour
                 break;
 
             case State.Chase:
+                isPlayerInSight = playerDetector.isPlayerInSight(transform, out dist);
                 playerDetector.ChasePlayer(transform, agent);
                 
                 if (dist <= 1.5f)
@@ -143,6 +145,7 @@ public class Kao : MonoBehaviour
     private void ReStartMoving()
     {
         state = State.Idle;
+        isPlayerInSight = false;
     }
 
     private async void LostPlayerAsync()

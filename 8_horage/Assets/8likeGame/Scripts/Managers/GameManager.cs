@@ -136,22 +136,15 @@ public class GameManager : MonoBehaviour
         SetState(State.Main);
     }
 
-    private Action action;
-
-    public void ReSpawnPlayer(Action UISwitch)
+    public void ReSpawnPlayer()
     {
-        action = UISwitch;
         _uiManager.FadeOut();
         _uiManager.fadeEndEvent += HandleFadeEnd;
-        _uiManager.fadeEndEvent += action;
     }
 
     private void HandleFadeEnd()
     {
-        _uiManager.fadeEndEvent -= HandleFadeEnd;
-        _uiManager.fadeEndEvent -= action;
-
-        action = null;
+        _uiManager.ClearFadeEndEvent();
 
         ReSpawn?.Invoke();
 

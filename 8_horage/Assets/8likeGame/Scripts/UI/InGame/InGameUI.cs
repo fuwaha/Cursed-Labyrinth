@@ -1,9 +1,8 @@
 using System;
-using System.Threading.Tasks;
-using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Cysharp.Threading.Tasks;
 
 public class InGameUI : MonoBehaviour
 {
@@ -28,6 +27,9 @@ public class InGameUI : MonoBehaviour
         GameManager.Instance.ExitPause += ExitPause;
         GameManager.Instance.GameOver += GameOverUIActive;
         GameManager.Instance.GameClear += GameClearUIActive;
+
+        PlayerDetector.PlayerInSight += DetectedBGMPlay;
+        PlayerDetector.PlayerOutOfSight += UnitaskBGMStop;
     }
     void OnDisable()
     {
@@ -35,6 +37,9 @@ public class InGameUI : MonoBehaviour
         GameManager.Instance.ExitPause -= ExitPause;
         GameManager.Instance.GameOver -= GameOverUIActive;
         GameManager.Instance.GameClear -= GameClearUIActive;
+
+        PlayerDetector.PlayerInSight -= DetectedBGMPlay;
+        PlayerDetector.PlayerOutOfSight -= UnitaskBGMStop;
 
         GameManager.Instance.
         _audioManager.SetVolume(volumeSlider.value);
@@ -71,6 +76,32 @@ public class InGameUI : MonoBehaviour
         {
             transform.GetChild(i).gameObject.SetActive(false);
         }
+    }
+
+    private void DetectedBGMPlay()
+    {
+        if (!BGMAudioSource.isPlaying)
+            BGMAudioSource.Play();
+    }
+
+    private async void UnitaskBGMStop()
+    {
+        float startVolume = BGMAudioSource.volume;
+        float timer = 0f;
+        float duration = 4f;
+
+        while (timer < duration)
+        {
+            timer += Time.deltaTime;
+
+            BGMAudioSource.volume =
+                Mathf.Lerp(startVolume, 0f, timer / duration);
+
+            await UniTask.Yield();
+        }
+
+        BGMAudioSource.Stop();
+        BGMAudioSource.volume = startVolume;
     }
 
     //設定画面関連の関数
@@ -128,7 +159,7 @@ public class InGameUI : MonoBehaviour
         isPressing = true;
     }
 
-        //復活ボタン
+    //復活ボタン
     public void OnReSpawnPlayerClicked()
     {
         if (isPressing) return;
@@ -136,10 +167,13 @@ public class InGameUI : MonoBehaviour
         Action action = () =>
         {
             GameOverImage.gameObject.SetActive(false);
+            BGMAudioSource.Stop();
             isPressing = false;
         };
 
-        GameManager.Instance.ReSpawnPlayer(action);
+        GameManager.Instance._uiManager.fadeEndEvent += action;
+
+        GameManager.Instance.ReSpawnPlayer();
         isPressing = true;
     }
 

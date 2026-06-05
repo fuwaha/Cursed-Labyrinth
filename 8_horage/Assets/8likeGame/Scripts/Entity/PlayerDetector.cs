@@ -10,6 +10,8 @@ public class PlayerDetector : MonoBehaviour
     [SerializeField] private LayerMask obstacleLayer;
     private Transform player;
     public static event Action PlayerInSight;
+    public static event Action PlayerOutOfSight;
+    private bool PlayerInSighting = false;
 
     void OnEnable()
     {
@@ -48,9 +50,16 @@ public class PlayerDetector : MonoBehaviour
                     !onSafeZone)
                 {
                     PlayerInSight?.Invoke();
+                    PlayerInSighting = true;
                     return true;
                 }
             }
+        }
+
+        if (PlayerInSighting)
+        {
+            PlayerOutOfSight?.Invoke();
+            PlayerInSighting = false;
         }
 
         dist = 1000;

@@ -23,6 +23,7 @@ public class PlayerStatus : MonoBehaviour
         PlayerDetectAnimation.SetTrigger("Detect");
         ReturnPlayerTransform?.Invoke(transform);
     }
+
     void OnEnable()
     {
         PlayerDetector.PlayerInSight += OnReturnTransform;
