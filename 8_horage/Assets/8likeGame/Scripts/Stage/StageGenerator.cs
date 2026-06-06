@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
+
 
 
 //using System.Numerics;
@@ -17,9 +19,9 @@ namespace _8likeGame.Scripts.Stage
         private int StartPosX = 0;
         private int StartPosY = 0;
 
-        void Start()
+        private async UniTaskVoid Start()
         {
-            GenerateStages();
+            await GenerateStages();
             GameManager.Instance.StageGenerateCompleted();
         }
 
@@ -31,7 +33,7 @@ namespace _8likeGame.Scripts.Stage
             Vector2.right,
         };
 
-        private void GenerateStages()
+        private UniTask GenerateStages()
         {
             StageData stageData = new StageData();
             stageData.InitializeMap(stageWidth, stageHeight, StageData.TYPE_WALL); // ステージの幅と高さを設定
@@ -41,6 +43,7 @@ namespace _8likeGame.Scripts.Stage
 
             Roads.Clear();
             GameManager.Instance._stageManager.SaveStageData(stageData);
+            return UniTask.CompletedTask;
         }
 
         private void _Dig(StageData stageData, int x, int y)
