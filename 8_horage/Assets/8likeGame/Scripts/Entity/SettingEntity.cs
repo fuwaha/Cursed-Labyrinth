@@ -2,34 +2,37 @@ using System.Collections.Generic;
 using _8likeGame.Scripts.Stage;
 using UnityEngine;
 
-public class SettingEntity : MonoBehaviour
+namespace _8likeGame.Scripts.Entity
 {
-    private List<Transform> SetPoints = new List<Transform>();
-    [Tooltip("エンティティの生成数指定")]
-    //この先エンティティを増やすことがあれば処理を変える
-    [SerializeField] private int InstantiateEntityCount;
-    [SerializeField] private GameObject KaoPrefab;
-    public void Setting(StageRenderer stageRenderer)
+    public class SettingEntity : MonoBehaviour
     {
-        SetPoints = stageRenderer.SetEntityPoints;
-
-        if (SetPoints.Count == 0) return;
-        for (int i = 0; i < InstantiateEntityCount; i++)
+        private List<Transform> SetPoints = new List<Transform>();
+        [Tooltip("エンティティの生成数指定")]
+        //この先エンティティを増やすことがあれば処理を変える
+        [SerializeField] private int InstantiateEntityCount;
+        [SerializeField] private GameObject KaoPrefab;
+        public void Setting(StageRenderer stageRenderer)
         {
-            int index = Random.Range(0, SetPoints.Count);
-            GameObject Entity = Instantiate(KaoPrefab, transform);
+            SetPoints = stageRenderer.SetEntityPoints;
 
-            var Kao = Entity.GetComponent<Kao>();
-            Kao.PleaseSettingEntity(this);
+            if (SetPoints.Count == 0) return;
+            for (int i = 0; i < InstantiateEntityCount; i++)
+            {
+                int index = Random.Range(0, SetPoints.Count);
+                GameObject Entity = Instantiate(KaoPrefab, transform);
 
-            Entity.transform.position = SetPoints[index].position;
+                var Kao = Entity.GetComponent<Kao>();
+                Kao.PleaseSettingEntity(this);
+
+                Entity.transform.position = SetPoints[index].position;
+            }
         }
-    }
 
-    public Transform GetNextMovePoint()
-    {
-        if (SetPoints.Count == 0) return null;
-        int index = Random.Range(0, SetPoints.Count);
-        return SetPoints[index];
+        public Transform GetNextMovePoint()
+        {
+            if (SetPoints.Count == 0) return null;
+            int index = Random.Range(0, SetPoints.Count);
+            return SetPoints[index];
+        }
     }
 }

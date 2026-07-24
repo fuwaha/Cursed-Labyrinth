@@ -1,62 +1,63 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class PlayerSE : MonoBehaviour
+namespace _8likeGame.Scripts.Player
 {
-    [SerializeField] private _8likeGame.Scripts.Player.PlayerInput playerInput;
-    [SerializeField] private PlayerStatus playerStatus;
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private List<AudioClip> SEs;
-
-    private bool isMoving;
-    private bool isSprinting;
-    private bool WalkSEPlaying = false;
-    private bool SprintSEPlaying = false;
-
-    void Update()
+    public class PlayerSE : MonoBehaviour
     {
-        isMoving = playerInput.ismoving;
-        isSprinting = playerInput.Sprint;
+        [SerializeField] private PlayerInput playerInput;
+        [SerializeField] private PlayerStatus playerStatus;
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private List<AudioClip> SEs;
 
-        if (isMoving && isSprinting && !playerStatus.IsExhausted)
+        private bool isMoving;
+        private bool isSprinting;
+        private bool WalkSEPlaying = false;
+        private bool SprintSEPlaying = false;
+
+        void Update()
         {
-            SprintSEPlay();
-            return;
+            isMoving = playerInput.ismoving;
+            isSprinting = playerInput.Sprint;
+
+            if (isMoving && isSprinting && !playerStatus.IsExhausted)
+            {
+                SprintSEPlay();
+                return;
+            }
+
+            if (isMoving)
+            {
+                WalkSEPlay();
+                return;
+            }
+
+            if (!isMoving && !isSprinting && (WalkSEPlaying || SprintSEPlaying))
+            {
+                audioSource.Stop();
+                SprintSEPlaying = false;
+                WalkSEPlaying = false;
+            }
         }
 
-        if (isMoving)
+        private void SprintSEPlay()
         {
-            WalkSEPlay();
-            return;
-        }
+            if (SprintSEPlaying) return;
 
-        if (!isMoving && !isSprinting && (WalkSEPlaying || SprintSEPlaying))
-        {
-            audioSource.Stop();
-            SprintSEPlaying = false;
+            audioSource.clip = SEs[1];
+            audioSource.Play();
+            SprintSEPlaying = true;
             WalkSEPlaying = false;
         }
-    }
 
-    private void SprintSEPlay()
-    {
-        if (SprintSEPlaying) return;
+        private void WalkSEPlay()
+        {
+            if (WalkSEPlaying) return;
 
-        audioSource.clip = SEs[1];
-        audioSource.Play();
-        SprintSEPlaying = true;
-        WalkSEPlaying = false;
-    }
-
-    private void WalkSEPlay()
-    {
-        if (WalkSEPlaying) return;
-
-        audioSource.clip = SEs[0];
-        audioSource.Play();
-        WalkSEPlaying = true;
-        SprintSEPlaying = false;
+            audioSource.clip = SEs[0];
+            audioSource.Play();
+            WalkSEPlaying = true;
+            SprintSEPlaying = false;
+        }
     }
 }

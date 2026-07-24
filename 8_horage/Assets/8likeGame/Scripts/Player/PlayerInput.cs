@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using _8likeGame.Scripts.Managers;
 
 namespace _8likeGame.Scripts.Player
 {

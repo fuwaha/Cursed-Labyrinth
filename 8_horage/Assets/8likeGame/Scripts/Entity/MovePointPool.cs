@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Entity
+namespace _8likeGame.Scripts.Entity
 {
     public class MovePointPool
     {

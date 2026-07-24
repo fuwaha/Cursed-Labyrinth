@@ -1,85 +1,89 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using _8likeGame.Scripts.Player;
 
-public class PlayerDetector : MonoBehaviour
+namespace _8likeGame.Scripts.Entity
 {
-    [SerializeField] private float viewDistance;
-    [SerializeField] private float viewAngle;
-    [SerializeField] private LayerMask targetLayer;
-    [SerializeField] private LayerMask obstacleLayer;
-    private Transform player;
-    public static event Action PlayerInSight;
-    public static event Action PlayerOutOfSight;
-    private bool PlayerInSighting = false;
-
-    void OnEnable()
+    public class PlayerDetector : MonoBehaviour
     {
-        PlayerStatus.ReturnPlayerTransform += SetplayerTransform;
-    }
+        [SerializeField] private float viewDistance;
+        [SerializeField] private float viewAngle;
+        [SerializeField] private LayerMask targetLayer;
+        [SerializeField] private LayerMask obstacleLayer;
+        private Transform player;
+        public static event Action PlayerInSight;
+        public static event Action PlayerOutOfSight;
+        private bool PlayerInSighting = false;
 
-    void OnDisable()
-    {
-        PlayerStatus.ReturnPlayerTransform -= SetplayerTransform;
-    }
-
-    private void SetplayerTransform(Transform PlayerTransform)
-    {
-        player = PlayerTransform;
-    }
-
-    public bool isPlayerInSight(Transform EntityTransform,out float dist)
-    {
-        Collider[] targets = Physics.OverlapSphere(EntityTransform.position, viewDistance, targetLayer);
-
-        foreach (var target in targets)
+        void OnEnable()
         {
-            Vector3 dir = (target.transform.position - EntityTransform.position).normalized;
-            float angle = Vector3.Angle(EntityTransform.forward, dir);
+            PlayerStatus.ReturnPlayerTransform += SetplayerTransform;
+        }
 
-            bool onSafeZone = false;
+        void OnDisable()
+        {
+            PlayerStatus.ReturnPlayerTransform -= SetplayerTransform;
+        }
 
-            if (target.TryGetComponent<PlayerStatus>(out var playerStatus))
-                onSafeZone = playerStatus.OnSafeZone;
+        private void SetplayerTransform(Transform PlayerTransform)
+        {
+            player = PlayerTransform;
+        }
 
-            if (angle < viewAngle / 2)
+        public bool isPlayerInSight(Transform EntityTransform, out float dist)
+        {
+            Collider[] targets = Physics.OverlapSphere(EntityTransform.position, viewDistance, targetLayer);
+
+            foreach (var target in targets)
             {
-                dist = Vector3.Distance(EntityTransform.position, target.transform.position);
-                // 壁チェック
-                if (!Physics.Raycast(EntityTransform.position, dir, dist, obstacleLayer) &&
-                    !onSafeZone)
+                Vector3 dir = (target.transform.position - EntityTransform.position).normalized;
+                float angle = Vector3.Angle(EntityTransform.forward, dir);
+
+                bool onSafeZone = false;
+
+                if (target.TryGetComponent<PlayerStatus>(out var playerStatus))
+                    onSafeZone = playerStatus.OnSafeZone;
+
+                if (angle < viewAngle / 2)
                 {
-                    PlayerInSight?.Invoke();
-                    PlayerInSighting = true;
-                    return true;
+                    dist = Vector3.Distance(EntityTransform.position, target.transform.position);
+                    // 壁チェック
+                    if (!Physics.Raycast(EntityTransform.position, dir, dist, obstacleLayer) &&
+                        !onSafeZone)
+                    {
+                        PlayerInSight?.Invoke();
+                        PlayerInSighting = true;
+                        return true;
+                    }
                 }
             }
+
+            if (PlayerInSighting)
+            {
+                PlayerOutOfSight?.Invoke();
+                PlayerInSighting = false;
+            }
+
+            dist = 1000;
+            return false;
         }
 
-        if (PlayerInSighting)
+        public void ChasePlayer(Transform EntityTransform, NavMeshAgent agent)
         {
-            PlayerOutOfSight?.Invoke();
-            PlayerInSighting = false;
+            if (player == null)
+                return;
+
+            Vector3 lookPos = player.position - EntityTransform.position;
+            lookPos.y = 0;
+
+            if (lookPos != Vector3.zero)
+            {
+                transform.rotation =
+                    Quaternion.LookRotation(lookPos);
+            }
+
+            agent.SetDestination(player.position);
         }
-
-        dist = 1000;
-        return false;
-    }
-
-    public void ChasePlayer(Transform EntityTransform,NavMeshAgent agent)
-    {
-        if (player == null)
-            return;
-
-        Vector3 lookPos = player.position - EntityTransform.position;
-        lookPos.y = 0;
-
-        if (lookPos != Vector3.zero)
-        {
-            transform.rotation =
-                Quaternion.LookRotation(lookPos);
-        }
-
-        agent.SetDestination(player.position);
     }
 }

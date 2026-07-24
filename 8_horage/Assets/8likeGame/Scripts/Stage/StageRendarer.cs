@@ -1,7 +1,7 @@
-using System;
 using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
+using _8likeGame.Scripts.Entity;
+
 namespace _8likeGame.Scripts.Stage
 {
     public class StageRenderer : MonoBehaviour
@@ -129,7 +129,7 @@ namespace _8likeGame.Scripts.Stage
                 }
             }
         }
-        
+
         public void ClearStage()
         {
             if (stage != null)

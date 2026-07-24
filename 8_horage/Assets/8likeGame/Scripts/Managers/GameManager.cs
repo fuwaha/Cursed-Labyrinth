@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
+using _8likeGame.Scripts.Managers;
+
+
 public class GameManager : MonoBehaviour
 {
     public enum GameMode

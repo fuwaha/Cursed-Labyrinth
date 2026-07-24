@@ -1,34 +1,37 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneController : MonoBehaviour
+namespace _8likeGame.Scripts.Managers
 {
-    private bool isSceneLoading = false;
-    public bool GetisSceneLoading() => isSceneLoading;
-    void OnEnable()
+    public class SceneController : MonoBehaviour
     {
-        SceneManager.sceneLoaded +=
-        (Scene scene, LoadSceneMode mode) => isSceneLoading = false;
-    }
+        private bool isSceneLoading = false;
+        public bool GetisSceneLoading() => isSceneLoading;
+        void OnEnable()
+        {
+            SceneManager.sceneLoaded +=
+            (Scene scene, LoadSceneMode mode) => isSceneLoading = false;
+        }
 
-    public void LoadLoadingScene()
-    {
-        if (isSceneLoading) return;
-        SceneManager.LoadScene("Loading");
-        isSceneLoading = true;
-    }
+        public void LoadLoadingScene()
+        {
+            if (isSceneLoading) return;
+            SceneManager.LoadScene("Loading");
+            isSceneLoading = true;
+        }
 
-    public void LoadInGameScene()
-    {
-        if (isSceneLoading) return;
-        SceneManager.LoadScene("InGame");
-        isSceneLoading = true;
-    }
+        public void LoadInGameScene()
+        {
+            if (isSceneLoading) return;
+            SceneManager.LoadScene("InGame");
+            isSceneLoading = true;
+        }
 
-    public void LoadTitleScene()
-    {
-        if (isSceneLoading) return;
-        SceneManager.LoadScene("Title");
-        isSceneLoading = true;
+        public void LoadTitleScene()
+        {
+            if (isSceneLoading) return;
+            SceneManager.LoadScene("Title");
+            isSceneLoading = true;
+        }
     }
 }

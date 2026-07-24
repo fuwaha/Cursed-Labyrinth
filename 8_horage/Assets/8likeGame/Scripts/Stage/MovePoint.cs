@@ -1,4 +1,4 @@
-using Entity;
+using _8likeGame.Scripts.Entity;
 using NUnit.Framework;
 using UnityEngine;
 

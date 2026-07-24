@@ -2,6 +2,7 @@ using _8likeGame.Scripts.Item;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using _8likeGame.Scripts.Player;
 
 public class StatusUI : MonoBehaviour
 {
@@ -24,9 +25,9 @@ public class StatusUI : MonoBehaviour
     {
         playerStatus.OnStrengthChenged -= UpdateStrengthBar;
         itemInventory.OnPickUpItem -= UpdateOfudaCount;
-        
-        GameManager.Instance.OnPausing -=  UnActiveStatusUI;
-        GameManager.Instance.ExitPause -=  ActiveStatusUI;
+
+        GameManager.Instance.OnPausing -= UnActiveStatusUI;
+        GameManager.Instance.ExitPause -= ActiveStatusUI;
     }
     private void UnActiveStatusUI() => UIs.gameObject.SetActive(false);
     private void ActiveStatusUI() => UIs.gameObject.SetActive(true);
@@ -46,7 +47,7 @@ public class StatusUI : MonoBehaviour
 
     private void UpdateStrengthBar()
     {
-        if(playerStatus.GetStrength() < 1f)
+        if (playerStatus.GetStrength() < 1f)
         {
             StrengthBarImage.fillAmount = 0;
             return;

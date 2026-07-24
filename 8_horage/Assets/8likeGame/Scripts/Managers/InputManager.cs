@@ -1,25 +1,27 @@
-using _8likeGame;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InputController : MonoBehaviour
+namespace _8likeGame.Scripts.Managers
 {
-    public InputSystem_Actions _actions { get; private set; }
-    private InputSystem_Actions.UIActions _UIAction;
-
-    void Awake()
+    public class InputController : MonoBehaviour
     {
-        _actions = new InputSystem_Actions();
-        _UIAction = _actions.UI;
-        _UIAction.Enable();
-    }
+        public InputSystem_Actions _actions { get; private set; }
+        private InputSystem_Actions.UIActions _UIAction;
 
-    void OnDestroy()
-    {
-        _UIAction.Disable();
-    }
+        void Awake()
+        {
+            _actions = new InputSystem_Actions();
+            _UIAction = _actions.UI;
+            _UIAction.Enable();
+        }
 
-    public bool GetIsGamePadUsed() => _UIAction.Navigate.activeControl?.device is Gamepad;
-    public void UIActionEnable() => _UIAction.Enable();
-    public void UIActionDisable() => _UIAction.Disable();
+        void OnDestroy()
+        {
+            _UIAction.Disable();
+        }
+
+        public bool GetIsGamePadUsed() => _UIAction.Navigate.activeControl?.device is Gamepad;
+        public void UIActionEnable() => _UIAction.Enable();
+        public void UIActionDisable() => _UIAction.Disable();
+    }
 }

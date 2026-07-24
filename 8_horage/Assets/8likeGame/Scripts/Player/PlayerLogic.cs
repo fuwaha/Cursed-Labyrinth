@@ -1,5 +1,4 @@
 using _8likeGame.Scripts.Item;
-using Unity.Mathematics;
 using UnityEngine;
 namespace _8likeGame.Scripts.Player
 {

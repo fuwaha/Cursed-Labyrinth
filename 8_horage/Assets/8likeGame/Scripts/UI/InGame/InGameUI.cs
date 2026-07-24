@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Cysharp.Threading.Tasks;
+using _8likeGame.Scripts.Entity;
 
 public class InGameUI : MonoBehaviour
 {

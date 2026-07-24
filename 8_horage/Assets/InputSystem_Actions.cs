@@ -605,7 +605,7 @@ namespace _8likeGame
                 {
                     ""name"": """",
                     ""id"": ""d8483a42-de09-4726-8ba3-d6a3d48cc63a"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
