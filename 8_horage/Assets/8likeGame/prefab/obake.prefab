@@ -3410,8 +3410,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0db78300d5d903248b7a49c57d4f09d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDetector
-  viewDistance: 5
-  viewAngle: 260
+  viewDistance: 6
+  viewAngle: 200
   targetLayer:
     serializedVersion: 2
     m_Bits: 128

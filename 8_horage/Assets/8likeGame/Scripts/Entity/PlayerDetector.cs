@@ -38,6 +38,7 @@ namespace _8likeGame.Scripts.Entity
             foreach (var target in targets)
             {
                 Vector3 dir = (target.transform.position - EntityTransform.position).normalized;
+                dir.y = 0f;
                 float angle = Vector3.Angle(EntityTransform.forward, dir);
 
                 bool onSafeZone = false;
@@ -45,10 +46,21 @@ namespace _8likeGame.Scripts.Entity
                 if (target.TryGetComponent<PlayerStatus>(out var playerStatus))
                     onSafeZone = playerStatus.OnSafeZone;
 
+                dist = Vector3.Distance(EntityTransform.position, target.transform.position);
+
                 if (angle < viewAngle / 2)
                 {
-                    dist = Vector3.Distance(EntityTransform.position, target.transform.position);
                     // 壁チェック
+                    if (!Physics.Raycast(EntityTransform.position, dir, dist, obstacleLayer) &&
+                        !onSafeZone)
+                    {
+                        PlayerInSight?.Invoke();
+                        PlayerInSighting = true;
+                        return true;
+                    }
+                }
+                else if(dist < 3f)
+                {
                     if (!Physics.Raycast(EntityTransform.position, dir, dist, obstacleLayer) &&
                         !onSafeZone)
                     {
@@ -64,7 +76,6 @@ namespace _8likeGame.Scripts.Entity
                 PlayerOutOfSight?.Invoke();
                 PlayerInSighting = false;
             }
-
             dist = 1000;
             return false;
         }

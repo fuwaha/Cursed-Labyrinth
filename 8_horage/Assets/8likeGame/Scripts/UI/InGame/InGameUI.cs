@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Cysharp.Threading.Tasks;
 using _8likeGame.Scripts.Entity;
+using _8likeGame.Scripts.Managers;
 
 public class InGameUI : MonoBehaviour
 {
@@ -58,8 +59,8 @@ public class InGameUI : MonoBehaviour
 
         isPressing = false;
 
-        volumeSlider.value = GameManager.Instance._audioManager.GetVolume();
-        BGMAudioSource.volume = GameManager.Instance._audioManager.GetVolume();
+        volumeSlider.value = GameManager.Instance._audioManager.volume;
+        BGMAudioSource.volume = GameManager.Instance._audioManager.volume;
         XSSSlider.value = GameManager.Instance._uiManager.GetScrollSensitivity().x;
         YSSSlider.value = GameManager.Instance._uiManager.GetScrollSensitivity().y;
 
@@ -143,18 +144,23 @@ public class InGameUI : MonoBehaviour
     {
         if (isPressing) return;
 
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.ButtonLong);
+
         GameManager.Instance.ReturnTitle();
         isPressing = true;
     }
 
     //ポーズ解除ボタン
-    public void OnReturnGameButtonClicked() =>
+    public void OnReturnGameButtonClicked()
+    {
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
         GameManager.Instance.switchPausingFromUI();
-
+    }
     //最初からボタン
     public void OnReStartGameClicked()
     {
         if (isPressing) return;
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.ButtonLong);
 
         GameManager.Instance.StartGame();
         isPressing = true;
@@ -164,6 +170,7 @@ public class InGameUI : MonoBehaviour
     public void OnReSpawnPlayerClicked()
     {
         if (isPressing) return;
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.ButtonLong);
 
         Action action = () =>
         {
@@ -181,6 +188,7 @@ public class InGameUI : MonoBehaviour
     //設定ボタン
     public void OnSettingsButtonClicked()
     {
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
         SettingsImage.gameObject.SetActive(true);
         PauseImage.gameObject.SetActive(false);
     }
@@ -188,6 +196,7 @@ public class InGameUI : MonoBehaviour
     //戻るボタン
     public void OnBackButtonClicked()
     {
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
         SettingsImage.gameObject.SetActive(false);
         PauseImage.gameObject.SetActive(true);
         SSUpdate();

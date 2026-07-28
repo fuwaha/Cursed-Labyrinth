@@ -45,7 +45,7 @@ namespace _8likeGame.Scripts.Player
             rotation = new Vector2(rotation.x * XcameraSpeed * cameraSpeedMultiplier.x, rotation.y * YcameraSpeed * cameraSpeedMultiplier.y);
 
             if (useDeltaTime)
-                rotation *= Time.deltaTime * 100f;
+                rotation *= 5f * Time.deltaTime * 100f;
             _xRotation += rotation.x;
             _yRotation -= rotation.y;
 

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using _8likeGame.Scripts.Managers;
 
 public class HowToPlayUI : MonoBehaviour
 {
@@ -41,6 +42,8 @@ public class HowToPlayUI : MonoBehaviour
         if (pageNum >= transform.childCount - 1)
             return;
 
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
+
         transform.GetChild(pageNum).gameObject.SetActive(false);
         pageNum++;
         pageNum = Mathf.Clamp(pageNum, 0, transform.childCount - 1);
@@ -53,6 +56,8 @@ public class HowToPlayUI : MonoBehaviour
     {
         if (pageNum <= 0)
             return;
+
+        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
 
         transform.GetChild(pageNum).gameObject.SetActive(false);
         pageNum--;
