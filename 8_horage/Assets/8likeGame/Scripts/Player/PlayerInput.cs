@@ -6,7 +6,6 @@ namespace _8likeGame.Scripts.Player
 {
     public class PlayerInput : MonoBehaviour
     {
-        private InputController inputController;
         private InputSystem_Actions _actions;
         private InputSystem_Actions.PlayerActions _PlayerinputAction;
         private InputSystem_Actions.GlobalActions _GlobalAction;
@@ -40,8 +39,7 @@ namespace _8likeGame.Scripts.Player
 
         private void Awake()
         {
-            inputController = GameManager.Instance._inputController;
-            _actions = inputController._actions;
+            _actions = new InputSystem_Actions();
             _PlayerinputAction = _actions.Player;
             _GlobalAction = _actions.Global;
         }
@@ -71,7 +69,7 @@ namespace _8likeGame.Scripts.Player
         {
             _PlayerinputAction.Disable();
             _GlobalAction.Disable();
-            inputController.UIActionEnable();
+            _actions.UI.Enable();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -81,7 +79,7 @@ namespace _8likeGame.Scripts.Player
         {
             _PlayerinputAction.Disable();
             _GlobalAction.Enable();
-            inputController.UIActionEnable();
+            _actions.UI.Enable();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -91,7 +89,7 @@ namespace _8likeGame.Scripts.Player
         {
             _PlayerinputAction.Enable();
             _GlobalAction.Enable();
-            inputController.UIActionDisable();
+            _actions.UI.Disable();
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }

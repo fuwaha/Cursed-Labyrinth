@@ -300,6 +300,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 3241094397969987, guid: 322e9b5e179b41541b60e8880bc819be, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1660552647117813549, guid: 322e9b5e179b41541b60e8880bc819be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -464,6 +468,14 @@ PrefabInstance:
     - target: {fileID: 3748698296404056294, guid: 55fcac2e05f676248b5c8da98e003c17, type: 3}
       propertyPath: m_Name
       value: Global Volume
+      objectReference: {fileID: 0}
+    - target: {fileID: 3748698296404056294, guid: 55fcac2e05f676248b5c8da98e003c17, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6193142853572511084, guid: 55fcac2e05f676248b5c8da98e003c17, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

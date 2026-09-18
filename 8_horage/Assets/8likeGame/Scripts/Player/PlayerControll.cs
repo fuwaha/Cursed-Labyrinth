@@ -68,6 +68,7 @@ namespace _8likeGame.Scripts.Player
             _cameraController.InitializeCameraRotation();
         }
 
+        //インタラクト
         public void Interact(bool interact, int Scroll, GameObject HitObj, ItemInventory itemInventory)
         {
             MaxScrollPos = itemInventory.GetInventoryCount - 1;

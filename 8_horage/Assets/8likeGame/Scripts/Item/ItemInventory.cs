@@ -6,9 +6,14 @@ namespace _8likeGame.Scripts.Item
 {
     public class ItemInventory : MonoBehaviour
     {
-        private List<ItemStack> Inventory = new List<ItemStack>();
-        private List<ItemStack> keyItemInventory = new List<ItemStack>();
+        //キーアイテムと通常アイテムを分けて管理する
+        private List<Item> Inventory = new List<Item>();
+        private List<Item> keyItemInventory = new List<Item>();
+
+        //キーアイテムの名前を登録する
         [SerializeField] private List<ItemInfo.ItemName> KeyItemNames = new List<ItemInfo.ItemName>();
+
+        //アイテムを拾ったときに呼ばれるイベント
         public event Action<ItemInfo.ItemName> OnPickUpItem;
         public int GetInventoryCount => Inventory.Count;
 
@@ -35,42 +40,41 @@ namespace _8likeGame.Scripts.Item
         }
 
         //アイテムスタック用のクラス
-        public class ItemStack
+        public class Item
         {
             public ItemInfo.ItemName itemName;
             public IItem item;
             public int Count = 0;
         }
 
-        public void AddInventry(GameObject Item)
+        public void AddInventry(GameObject pickUpObj)
         {
-            var item = Item.GetComponent<IItem>();
-            if (item == null)
+            IItem iitem;
+            if (!pickUpObj.TryGetComponent<IItem>(out iitem))
                 return;
 
-            var itemName = item.GetItemName();
-            item.PickUp();
+            var itemName = iitem.GetItemName();
+            iitem.PickUp();
 
-    //---------既にスタック用のクラスがインベントリに登録されているか確認-----------//
-
+            //既にスタック用のクラスがインベントリに登録されているか確認
             //キーアイテム確認
             foreach (var keyitemName in KeyItemNames)
             {
                 if (keyitemName == itemName)
                 {
-                    foreach (var itemstack in keyItemInventory)
+                    foreach (var item in keyItemInventory)
                     {
-                        if (itemstack.itemName == itemName)
+                        if (item.itemName == itemName)
                         {
                             //あればスタックする
-                            itemstack.Count++;
+                            item.Count++;
                             Debug.Log("キーアイテム、" + itemName + "がスタックされました");
-                            OnPickUpItem?.Invoke(itemstack.itemName);
+                            OnPickUpItem?.Invoke(item.itemName);
                             return;
                         }
                     }
                     //なければ新しく作る
-                    keyItemInventory.Add(CreateItemStack(item, itemName));
+                    keyItemInventory.Add(CreateItemStack(iitem, itemName));
                     Debug.Log("キーアイテムが追加されました");
                     OnPickUpItem?.Invoke(itemName);
                     return;
@@ -78,26 +82,26 @@ namespace _8likeGame.Scripts.Item
             }
 
             //通常アイテム確認
-            foreach (var itemstack in Inventory)
+            foreach (var item in Inventory)
             {
-                if (itemName == itemstack.itemName)
+                if (itemName == item.itemName)
                 {
                     //あればスタックする
-                    itemstack.Count++;
+                    item.Count++;
                     Debug.Log("アイテム、" + itemName + "がスタックされました");
-                    OnPickUpItem?.Invoke(itemstack.itemName);
+                    OnPickUpItem?.Invoke(item.itemName);
                     return;
                 }
             }
             //なければ新しく作る
-            Inventory.Add(CreateItemStack(item, itemName));
+            Inventory.Add(CreateItemStack(iitem, itemName));
             OnPickUpItem?.Invoke(itemName);
             Debug.Log("アイテムが追加されました");
         }
 
-        private ItemStack CreateItemStack(IItem item, ItemInfo.ItemName itemName)
+        private Item CreateItemStack(IItem item, ItemInfo.ItemName itemName)
         {
-            ItemStack NewItemStack = new();
+            Item NewItemStack = new();
             NewItemStack.item = item;
             NewItemStack.itemName = itemName;
             NewItemStack.Count++;
@@ -120,6 +124,7 @@ namespace _8likeGame.Scripts.Item
             iitem.Use();
             Inventory[scrollPos].Count--;
 
+            //アイテムの数が0になったらインベントリから削除する
             if (Inventory[scrollPos].Count == 0)
                 Inventory.Remove(Inventory[scrollPos]);
         }
