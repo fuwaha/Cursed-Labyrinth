@@ -192,6 +192,15 @@ namespace _8likeGame
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""LightSwitch"",
+                    ""type"": ""Button"",
+                    ""id"": ""ba4b95fc-e8ca-4314-82b3-1169ddde7484"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -621,6 +630,17 @@ namespace _8likeGame
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8cd3a17a-da91-4d9d-a285-3f9585722cef"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LightSwitch"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1258,6 +1278,7 @@ namespace _8likeGame
             m_Player_ScrollUp = m_Player.FindAction("ScrollUp", throwIfNotFound: true);
             m_Player_ScrollDown = m_Player.FindAction("ScrollDown", throwIfNotFound: true);
             m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
+            m_Player_LightSwitch = m_Player.FindAction("LightSwitch", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1366,6 +1387,7 @@ namespace _8likeGame
         private readonly InputAction m_Player_ScrollUp;
         private readonly InputAction m_Player_ScrollDown;
         private readonly InputAction m_Player_Interact;
+        private readonly InputAction m_Player_LightSwitch;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1421,6 +1443,10 @@ namespace _8likeGame
             /// Provides access to the underlying input action "Player/Interact".
             /// </summary>
             public InputAction @Interact => m_Wrapper.m_Player_Interact;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/LightSwitch".
+            /// </summary>
+            public InputAction @LightSwitch => m_Wrapper.m_Player_LightSwitch;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1480,6 +1506,9 @@ namespace _8likeGame
                 @Interact.started += instance.OnInteract;
                 @Interact.performed += instance.OnInteract;
                 @Interact.canceled += instance.OnInteract;
+                @LightSwitch.started += instance.OnLightSwitch;
+                @LightSwitch.performed += instance.OnLightSwitch;
+                @LightSwitch.canceled += instance.OnLightSwitch;
             }
 
             /// <summary>
@@ -1524,6 +1553,9 @@ namespace _8likeGame
                 @Interact.started -= instance.OnInteract;
                 @Interact.performed -= instance.OnInteract;
                 @Interact.canceled -= instance.OnInteract;
+                @LightSwitch.started -= instance.OnLightSwitch;
+                @LightSwitch.performed -= instance.OnLightSwitch;
+                @LightSwitch.canceled -= instance.OnLightSwitch;
             }
 
             /// <summary>
@@ -1997,6 +2029,13 @@ namespace _8likeGame
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnInteract(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "LightSwitch" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnLightSwitch(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

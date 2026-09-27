@@ -17,6 +17,9 @@ namespace _8likeGame.Scripts.Item
         public event Action<ItemInfo.ItemName> OnPickUpItem;
         public int GetInventoryCount => Inventory.Count;
 
+        //アイテムを持つ位置
+        [SerializeField] private Transform itemHoldPos;
+
         void OnDisable()
         {
             Inventory.Clear();
@@ -95,18 +98,25 @@ namespace _8likeGame.Scripts.Item
             }
             //なければ新しく作る
             Inventory.Add(CreateItemStack(iitem, itemName));
+
+            //ホールドポジションにセットして、transformを整える
+            pickUpObj.transform.SetParent(itemHoldPos);
+            pickUpObj.transform.localPosition = Vector3.zero;
+            pickUpObj.transform.localRotation = Quaternion.identity;
+            pickUpObj.transform.localScale = Vector3.one;
+
             OnPickUpItem?.Invoke(itemName);
             Debug.Log("アイテムが追加されました");
         }
 
         private Item CreateItemStack(IItem item, ItemInfo.ItemName itemName)
         {
-            Item NewItemStack = new();
-            NewItemStack.item = item;
-            NewItemStack.itemName = itemName;
-            NewItemStack.Count++;
+            Item NewItem = new();
+            NewItem.item = item;
+            NewItem.itemName = itemName;
+            NewItem.Count++;
 
-            return NewItemStack;
+            return NewItem;
         }
 
         //PlayerControllで実行
@@ -122,11 +132,18 @@ namespace _8likeGame.Scripts.Item
                 
             IItem iitem = Inventory[scrollPos].item;
             iitem.Use();
-            Inventory[scrollPos].Count--;
+
+            //ライトは数を減らさない
+            if (iitem.GetItemName() != ItemInfo.ItemName.Light)
+                Inventory[scrollPos].Count--;
 
             //アイテムの数が0になったらインベントリから削除する
             if (Inventory[scrollPos].Count == 0)
+            {
+                //アイテムを削除する前に、アイテムのゲームオブジェクトを破棄する
+                Destroy(itemHoldPos.GetChild(scrollPos).gameObject);
                 Inventory.Remove(Inventory[scrollPos]);
+            }
         }
     }
 }

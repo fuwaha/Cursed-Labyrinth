@@ -40,7 +40,6 @@ namespace _8likeGame.Scripts.Player
             _itemInventory);
 
             GameManager.Instance.SwitchPausingFromKey(_playerInput.Pause);
-
             _player.RotateCamera(_playerInput.LookRotation, !_playerInput.IsUsingMouse);
         }
 

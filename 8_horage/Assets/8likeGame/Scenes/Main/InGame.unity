@@ -2058,10 +2058,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3145300893864873517, guid: 2efef3c6a6974b1479cbce5f7290db07, type: 3}
-      propertyPath: DrainStrength
-      value: 0.2
-      objectReference: {fileID: 0}
     - target: {fileID: 8187843730754476127, guid: 2efef3c6a6974b1479cbce5f7290db07, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.557967
