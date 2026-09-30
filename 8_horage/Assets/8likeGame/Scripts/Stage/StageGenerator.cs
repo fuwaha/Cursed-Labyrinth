@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Cysharp.Threading.Tasks.CompilerServices;
 
 
 
@@ -36,9 +34,11 @@ namespace _8likeGame.Scripts.Stage
         private UniTask GenerateStages()
         {
             StageData stageData = new StageData();
-            stageData.InitializeMap(stageWidth, stageHeight, StageData.TYPE_WALL); // ステージの幅と高さを設定
+            // ステージの幅と高さを設定
+            stageData.InitializeMap(stageWidth, stageHeight, StageData.TYPE_WALL); 
 
-            _Dig(stageData, StartPosX, StartPosY); // スタート位置から掘り始める
+            // スタート位置から掘り始める
+            Dig(stageData, StartPosX, StartPosY);
             SelectSetOfudaRoad(stageData);
 
             Roads.Clear();
@@ -46,40 +46,42 @@ namespace _8likeGame.Scripts.Stage
             return UniTask.CompletedTask;
         }
 
-        private void _Dig(StageData stageData, int x, int y)
+        //縦横方向のブロックを調べ、2ブロック先が壁の場合、間のブロックを道にする(穴掘り法)
+        private void Dig(StageData stageData, int x, int y)
         {
             Vector2 Pos = new Vector2(x, y);
             stageData.Set(x, y, StageData.TYPE_ROAD);
             Roads.Add(Pos);
 
-            int[] dirIndices = { 0, 1, 2, 3 };
+            //インデックスをシャッフル
+            System.Shuffle.shuffle(dirList);
 
-            System.Shuffle.shuffle(dirIndices);
-
-            foreach (int dirIndex in dirIndices)
+            foreach (Vector2 dir in dirList)
             {
-                Vector2 dir = dirList[dirIndex];
                 Vector2 nextPos = Pos + dir * 2;
 
-                int Data = stageData.Get((int)nextPos.x, (int)nextPos.y);
+                int nextBlockData = stageData.Get((int)nextPos.x, (int)nextPos.y);
 
-                if (Data == StageData.TYPE_ROAD &&
+                //2ブロック先が道で、間のブロックが壁の場合、20%の確率で間のブロックを道にする
+                if (nextBlockData == StageData.TYPE_ROAD &&
                 stageData.Get((int)(Pos.x + dir.x), (int)(Pos.y + dir.y)) == StageData.TYPE_WALL &&
-                Random.Range(0, 100) < 20)
+                Random.Range(0, 100) <= 20)
                 {
                     stageData.Set((int)(Pos.x + dir.x), (int)(Pos.y + dir.y), StageData.TYPE_ROAD);
                 }
 
-                if (Data == StageData.TYPE_WALL)
+                //2ブロック先が壁の場合、間のブロックを道にする、道にしたら次を掘る
+                if (nextBlockData == StageData.TYPE_WALL)
                 {
                     Vector2 vector2 = new Vector2(Pos.x + dir.x, Pos.y + dir.y);
                     stageData.Set((int)(Pos.x + dir.x), (int)(Pos.y + dir.y), StageData.TYPE_ROAD);
                     Roads.Add(vector2);
-                    _Dig(stageData, (int)nextPos.x, (int)nextPos.y);
+                    Dig(stageData, (int)nextPos.x, (int)nextPos.y);
                 }
             }
         }
 
+        //生成し終わったのちに、道の中からランダムにお札を置く場所を選ぶ
         private void SelectSetOfudaRoad(StageData stageData)
         {
             for (int i = 0; i < MaxSetOfudaCount; i++)

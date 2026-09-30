@@ -86,9 +86,11 @@ namespace _8likeGame.Scripts.Stage
                         road.CreateWall(block, "Down");
                     }
 
+                    //ブロック同士の接続ポイント
                     Transform startPoint = road.DownPoint.transform;
                     Transform endPoint = road.UpPoint.transform;
 
+                    // タイルの種類に応じて処理を分岐
                     if (tileType == StageData.TYPE_ROAD || tileType == StageData.TYPE_OFUDAROAD)
                     {
                         var wallDirection = GetWallDirection(x, y);
@@ -99,6 +101,7 @@ namespace _8likeGame.Scripts.Stage
                     }
                     else if (tileType == StageData.TYPE_WALL)
                     {
+                        // 壁タイルの場合は非表示にする
                         block.SetActive(false);
                     }
 
@@ -107,6 +110,7 @@ namespace _8likeGame.Scripts.Stage
                         road.SetOfuda(ofudaPrefab);
                     }
 
+                    //ブロック同士の接続
                     if (previousEndPoint != null)
                     {
                         Vector3 offset = previousEndPoint.position - startPoint.position;
@@ -122,6 +126,7 @@ namespace _8likeGame.Scripts.Stage
 
                     previousEndPoint = endPoint;
 
+                    // エンティティの配置ポイントを追加
                     if (tileType == StageData.TYPE_ROAD)
                     {
                         SetEntityPoints.Add(road.EntityPos);
