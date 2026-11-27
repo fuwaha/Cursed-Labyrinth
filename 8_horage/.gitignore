@@ -104,3 +104,11 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Third-party assets (not redistributable)
+/[Aa]ssets/8likeGame/ThirdParty/
+/[Aa]ssets/8likeGame/ThirdParty.meta
+
+# DOTween (import it from the Asset Store)
+/[Aa]ssets/Plugins/Demigiant/
+/[Aa]ssets/Plugins/Demigiant.meta
