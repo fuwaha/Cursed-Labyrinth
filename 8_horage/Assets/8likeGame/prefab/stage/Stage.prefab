@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8518675068849985152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1680117087963868825}
+  m_Layer: 0
+  m_Name: stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1680117087963868825
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8518675068849985152}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 390139341163371353}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8693238293990854787
 GameObject:
   m_ObjectHideFlags: 0
@@ -29,7 +60,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1680117087963868825}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2309078020966388018
@@ -47,5 +79,5 @@ MonoBehaviour:
   _tilePrefab: {fileID: 4705546850880847945, guid: 453c452a1ed6b71469346141db4558f3, type: 3}
   _ofudaPrefab: {fileID: 4369709084454224469, guid: 61eac0ed402f9354480f7ae192729b53, type: 3}
   _startPointPrefab: {fileID: 717976779504052150, guid: 2efef3c6a6974b1479cbce5f7290db07, type: 3}
-  _stagePrefab: {fileID: 1659617873224696259, guid: e283d6949235d30468c71298e1b7091e, type: 3}
+  _stagePrefab: {fileID: 8518675068849985152}
   _entityPrefab: {fileID: 3865832099700690508, guid: 124f5d3436743664c8f74464ecac7f76, type: 3}
