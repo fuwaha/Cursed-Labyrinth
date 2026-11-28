@@ -199,8 +199,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6976022bcf29d845ade2915f09a4733, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Player.CameraControll
-  YcameraSpeed: 0.2
-  XcameraSpeed: 0.2
+  _yCameraSpeed: 0.2
+  _xCameraSpeed: 0.2
 --- !u!20 &1756089770170904362
 Camera:
   m_ObjectHideFlags: 0
@@ -355,11 +355,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c22a39fb43afba40ba77b1adad8147c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusUI
-  playerStatus: {fileID: 2164632925010803379}
-  itemInventory: {fileID: 1278201054271135712}
-  OfudaCountText: {fileID: 7295705192321831094}
-  UIs: {fileID: 2667313845055950986}
-  StrengthBarImage: {fileID: 3557062875639751129}
+  _playerStatus: {fileID: 2164632925010803379}
+  _itemInventory: {fileID: 1278201054271135712}
+  _ofudaCountText: {fileID: 7295705192321831094}
+  _uis: {fileID: 2667313845055950986}
+  _strengthBarImage: {fileID: 3557062875639751129}
 --- !u!223 &6561095417099862398
 Canvas:
   m_ObjectHideFlags: 0
@@ -588,10 +588,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c964c7535dde48e458e30a99283175ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSE
-  playerInput: {fileID: 1026931214995261926}
-  playerStatus: {fileID: 2164632925010803379}
-  audioSource: {fileID: 4424944233919507651}
-  SEs:
+  _playerInput: {fileID: 1026931214995261926}
+  _playerStatus: {fileID: 2164632925010803379}
+  _audioSource: {fileID: 4424944233919507651}
+  _ses:
   - {fileID: 8300000, guid: 34a0e932c6cc6ab419a76153ce2a49fd, type: 3}
   - {fileID: 8300000, guid: b9f949073d0c4274a83a72407c622234, type: 3}
 --- !u!82 &4424944233919507651
@@ -746,9 +746,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c731b6d3e9b14c4aa2847dd952b7747, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Player.PlayerControll
-  FPC: {fileID: 1756089770170904362}
+  _fpc: {fileID: 1756089770170904362}
   _moveSpeed: 1.5
-  _SprintMoveSpeed: 3
+  _sprintMoveSpeed: 3
 --- !u!114 &1026931214995261926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -785,16 +785,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6651fa6407fc1aa448ec6cc1cbccc3c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
-  HP: 0
-  MaxHP: 0
-  MaxStrength: 100
-  DrainStrength: 27
-  RecoverStrength: 15
-  SafeZoneLayer:
+  _hp: 0
+  _maxHp: 0
+  _maxStrength: 100
+  _drainStrength: 27
+  _recoverStrength: 15
+  _safeZoneLayer:
     serializedVersion: 2
     m_Bits: 8
-  Strength: 0
-  PlayerDetectAnimation: {fileID: 5306914326915441731}
+  _strength: 0
+  _playerDetectAnimation: {fileID: 5306914326915441731}
 --- !u!114 &1278201054271135712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -807,8 +807,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71dd1bb494ca14b4c968c128e0302779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Item.ItemInventory
-  KeyItemNames: 01000000
-  itemHoldPos: {fileID: 5635796752907822009}
+  _keyItemNames: 01000000
+  _itemHoldPos: {fileID: 5635796752907822009}
 --- !u!114 &7005331745610023159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -821,13 +821,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be2214f141f676948a5f65080aca4502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraRayCast
-  ItemLayer:
+  _itemLayer:
     serializedVersion: 2
     m_Bits: 512
-  InteractObjectLayer:
+  _interactObjectLayer:
     serializedVersion: 2
     m_Bits: 64
-  RayDistance: 2
+  _rayDistance: 2
 --- !u!135 &2467131158355390717
 SphereCollider:
   m_ObjectHideFlags: 0

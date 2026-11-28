@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: "\u97F3\u91CF"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b9db5888b3a4e5c4c90b30d4d3caf90f, type: 2}
-  m_sharedMaterial: {fileID: 2817781710471998026, guid: b9db5888b3a4e5c4c90b30d4d3caf90f, type: 2}
+  m_sharedMaterial: {fileID: 5633778509309423980, guid: b9db5888b3a4e5c4c90b30d4d3caf90f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

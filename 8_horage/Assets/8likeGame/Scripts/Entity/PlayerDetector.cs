@@ -7,85 +7,85 @@ namespace _8likeGame.Scripts.Entity
 {
     public class PlayerDetector : MonoBehaviour
     {
-        [SerializeField] private float viewDistance;
-        [SerializeField] private float viewAngle;
-        [SerializeField] private LayerMask targetLayer;
-        [SerializeField] private LayerMask obstacleLayer;
-        private Transform player;
-        public static event Action PlayerInSight;
-        public static event Action PlayerOutOfSight;
-        private bool PlayerInSighting = false;
+        [SerializeField] private float _viewDistance;
+        [SerializeField] private float _viewAngle;
+        [SerializeField] private LayerMask _targetLayer;
+        [SerializeField] private LayerMask _obstacleLayer;
+        private Transform _player;
+        public static event Action OnPlayerInSight;
+        public static event Action OnPlayerOutOfSight;
+        private bool _isPlayerInSighting = false;
 
         void OnEnable()
         {
-            PlayerStatus.ReturnPlayerTransform += SetplayerTransform;
+            PlayerStatus.OnReturnPlayerTransform += SetPlayerTransform;
         }
 
         void OnDisable()
         {
-            PlayerStatus.ReturnPlayerTransform -= SetplayerTransform;
+            PlayerStatus.OnReturnPlayerTransform -= SetPlayerTransform;
         }
 
-        private void SetplayerTransform(Transform PlayerTransform)
+        private void SetPlayerTransform(Transform playerTransform)
         {
-            player = PlayerTransform;
+            _player = playerTransform;
         }
 
-        public bool isPlayerInSight(Transform EntityTransform, out float dist)
+        public bool IsPlayerInSight(Transform entityTransform, out float dist)
         {
-            Collider[] targets = Physics.OverlapSphere(EntityTransform.position, viewDistance, targetLayer);
+            Collider[] targets = Physics.OverlapSphere(entityTransform.position, _viewDistance, _targetLayer);
 
             foreach (var target in targets)
             {
-                Vector3 dir = (target.transform.position - EntityTransform.position).normalized;
+                Vector3 dir = (target.transform.position - entityTransform.position).normalized;
                 dir.y = 0f;
-                float angle = Vector3.Angle(EntityTransform.forward, dir);
+                float angle = Vector3.Angle(entityTransform.forward, dir);
 
-                bool onSafeZone = false;
+                bool isOnSafeZone = false;
 
                 if (target.TryGetComponent<PlayerStatus>(out var playerStatus))
-                    onSafeZone = playerStatus.OnSafeZone;
+                    isOnSafeZone = playerStatus.IsOnSafeZone;
 
-                dist = Vector3.Distance(EntityTransform.position, target.transform.position);
+                dist = Vector3.Distance(entityTransform.position, target.transform.position);
 
-                if (angle < viewAngle / 2)
+                if (angle < _viewAngle / 2)
                 {
                     // 壁チェック
-                    if (!Physics.Raycast(EntityTransform.position, dir, dist, obstacleLayer) &&
-                        !onSafeZone)
+                    if (!Physics.Raycast(entityTransform.position, dir, dist, _obstacleLayer) &&
+                        !isOnSafeZone)
                     {
-                        PlayerInSight?.Invoke();
-                        PlayerInSighting = true;
+                        OnPlayerInSight?.Invoke();
+                        _isPlayerInSighting = true;
                         return true;
                     }
                 }
                 else if(dist < 3f)
                 {
-                    if (!Physics.Raycast(EntityTransform.position, dir, dist, obstacleLayer) &&
-                        !onSafeZone)
+                    if (!Physics.Raycast(entityTransform.position, dir, dist, _obstacleLayer) &&
+                        !isOnSafeZone)
                     {
-                        PlayerInSight?.Invoke();
-                        PlayerInSighting = true;
+                        OnPlayerInSight?.Invoke();
+                        _isPlayerInSighting = true;
                         return true;
                     }
                 }
             }
 
-            if (PlayerInSighting)
+            if (_isPlayerInSighting)
             {
-                PlayerOutOfSight?.Invoke();
-                PlayerInSighting = false;
+                OnPlayerOutOfSight?.Invoke();
+                _isPlayerInSighting = false;
             }
             dist = 1000;
             return false;
         }
 
-        public void ChasePlayer(Transform EntityTransform, NavMeshAgent agent)
+        public void ChasePlayer(Transform entityTransform, NavMeshAgent agent)
         {
-            if (player == null)
+            if (_player == null)
                 return;
 
-            Vector3 lookPos = player.position - EntityTransform.position;
+            Vector3 lookPos = _player.position - entityTransform.position;
             lookPos.y = 0;
 
             if (lookPos != Vector3.zero)
@@ -94,7 +94,7 @@ namespace _8likeGame.Scripts.Entity
                     Quaternion.LookRotation(lookPos);
             }
 
-            agent.SetDestination(player.position);
+            agent.SetDestination(_player.position);
         }
     }
 }

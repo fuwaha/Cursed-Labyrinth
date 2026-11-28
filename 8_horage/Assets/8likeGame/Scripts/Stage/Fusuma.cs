@@ -1,61 +1,65 @@
 using System;
 using UnityEngine;
+using _8likeGame.Scripts.Item;
 
-public class Fusuma : MonoBehaviour, IInteractObject, IInteractable
+namespace _8likeGame.Scripts.Stage
 {
-    [SerializeField] private Animator DoorAnimator;
-    private int DoorState = 0;
-    private bool isMovingDoor = false;
-    private event Action DoorAnimationEnd;
-    private MeshRenderer meshRenderer;
-
-    //開閉アニメーションで発火
-    public void OnDoorAnimationEnd() => DoorAnimationEnd?.Invoke();
-    void OnEnable()
+    public class Fusuma : MonoBehaviour, IInteractObject, IInteractable
     {
-        DoorAnimationEnd += OnMoving;
-    }
+        [SerializeField] private Animator _doorAnimator;
+        private int _doorState = 0;
+        private bool _isMovingDoor = false;
+        private event Action OnDoorAnimationEnded;
+        private MeshRenderer _meshRenderer;
 
-    void OnDisable()
-    {
-        DoorAnimationEnd -= OnMoving;
-    }
-
-    void Start()
-    {
-        meshRenderer = GetComponent<MeshRenderer>();
-    }
-
-    private void OnMoving() => isMovingDoor = false;
-
-    public void OnActivate()
-    {
-        if (isMovingDoor) return;
-
-        isMovingDoor = true;
-
-        if (DoorState == 0)
+        //開閉アニメーションで発火
+        public void OnDoorAnimationEnd() => OnDoorAnimationEnded?.Invoke();
+        void OnEnable()
         {
-            DoorAnimator.SetTrigger("Open");
-            DoorState++;
-            return;
+            OnDoorAnimationEnded += OnMoving;
         }
 
-        if (DoorState == 1)
+        void OnDisable()
         {
-            DoorAnimator.SetTrigger("Close");
-            DoorState = 0;
+            OnDoorAnimationEnded -= OnMoving;
         }
-    }
 
-    public void Select()
-    {
-        meshRenderer.material.color =
-        new Color(0.3f, 0.25f, 0f,0.8f);
-    }
+        void Start()
+        {
+            _meshRenderer = GetComponent<MeshRenderer>();
+        }
 
-    public void UnSelect()
-    {
-        meshRenderer.material.color = Color.white;
+        private void OnMoving() => _isMovingDoor = false;
+
+        public void OnActivate()
+        {
+            if (_isMovingDoor) return;
+
+            _isMovingDoor = true;
+
+            if (_doorState == 0)
+            {
+                _doorAnimator.SetTrigger("Open");
+                _doorState++;
+                return;
+            }
+
+            if (_doorState == 1)
+            {
+                _doorAnimator.SetTrigger("Close");
+                _doorState = 0;
+            }
+        }
+
+        public void Select()
+        {
+            _meshRenderer.material.color =
+            new Color(0.3f, 0.25f, 0f,0.8f);
+        }
+
+        public void UnSelect()
+        {
+            _meshRenderer.material.color = Color.white;
+        }
     }
 }

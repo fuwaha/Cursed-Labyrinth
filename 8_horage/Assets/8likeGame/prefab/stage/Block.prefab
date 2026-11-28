@@ -451,16 +451,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb980fd9d88432d4c8ccd03a7a614244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Road
-  UpPoint: {fileID: 7009040841482172477}
-  DownPoint: {fileID: 4225016384522235773}
-  RightPoint: {fileID: 5672572228829254670}
-  LeftPoint: {fileID: 6823216663288298971}
-  UpWalls: {fileID: 5232484767381733049}
-  DownWalls: {fileID: 4737532482390512069}
-  RightWalls: {fileID: 2641778041610053943}
-  LeftWalls: {fileID: 3625069231679036233}
-  SetEntityPos: {fileID: 8791782198197741528}
-  SetOfudaPoints: []
+  _upPoint: {fileID: 7009040841482172477}
+  _downPoint: {fileID: 4225016384522235773}
+  _rightPoint: {fileID: 5672572228829254670}
+  _leftPoint: {fileID: 6823216663288298971}
+  _upWalls: {fileID: 5232484767381733049}
+  _downWalls: {fileID: 4737532482390512069}
+  _rightWalls: {fileID: 2641778041610053943}
+  _leftWalls: {fileID: 3625069231679036233}
+  _setEntityPos: {fileID: 8791782198197741528}
+  _setOfudaPoints: []
 --- !u!1 &4737532482390512069
 GameObject:
   m_ObjectHideFlags: 0

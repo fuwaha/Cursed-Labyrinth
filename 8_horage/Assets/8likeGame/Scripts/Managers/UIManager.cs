@@ -6,45 +6,45 @@ namespace _8likeGame.Scripts.Managers
 {
     public class UIManager : MonoBehaviour
     {
-        [SerializeField] private Animator fadeAnimator;
-        [SerializeField] private Image fadeImage;
-        public event Action fadeEndEvent;
-        public void ClearFadeEndEvent() => fadeEndEvent = null;
-        public event Action UpdateScrollSensitivity;
+        [SerializeField] private Animator _fadeAnimator;
+        [SerializeField] private Image _fadeImage;
+        public event Action OnFadeEnd;
+        public void ClearFadeEndEvent() => OnFadeEnd = null;
+        public event Action OnUpdateScrollSensitivity;
 
         // マウス感度保存用の変数や関数
-        private float XScrollSensitivity = 1f;
-        private float YScrollSensitivity = 1f;
+        private float _xScrollSensitivity = 1f;
+        private float _yScrollSensitivity = 1f;
 
         public Vector2 GetScrollSensitivity() =>
-               new Vector2(XScrollSensitivity, YScrollSensitivity);
+               new Vector2(_xScrollSensitivity, _yScrollSensitivity);
 
         public void SetScrollSensitivity(Vector2 scrollSensitivity)
         {
-            XScrollSensitivity = scrollSensitivity.x;
-            YScrollSensitivity = scrollSensitivity.y;
-            UpdateScrollSensitivity?.Invoke();
+            _xScrollSensitivity = scrollSensitivity.x;
+            _yScrollSensitivity = scrollSensitivity.y;
+            OnUpdateScrollSensitivity?.Invoke();
         }
 
         void Awake()
         {
-            fadeImage.gameObject.SetActive(true);
+            _fadeImage.gameObject.SetActive(true);
         }
 
         //UIをトリガーとすることが多いため、ボタン関係などで使用
         public void FadeOut()
         {
-            fadeAnimator.SetTrigger("FadeOut");
+            _fadeAnimator.SetTrigger("FadeOut");
         }
         //シーンの始まりで使うことが多いため、GameManagerで使用
         public void FadeIn()
         {
-            fadeAnimator.SetTrigger("FadeIn");
+            _fadeAnimator.SetTrigger("FadeIn");
         }
 
         public void OnFadeOutComplete()
         {
-            fadeEndEvent?.Invoke();
+            OnFadeEnd?.Invoke();
         }
     }
 }

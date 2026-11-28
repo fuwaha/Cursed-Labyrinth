@@ -1,33 +1,35 @@
 using UnityEngine;
+using _8likeGame.Scripts.Item;
 
 namespace _8likeGame.Scripts.Player
 {
     public class CameraRayCast : MonoBehaviour
     {
-        [SerializeField] private LayerMask ItemLayer;
-        [SerializeField] private LayerMask InteractObjectLayer;
-        [SerializeField] private float RayDistance;
-        private Ray ray;
-        public RaycastHit hit;
-        public bool isRayHit { get; private set; }
+        [SerializeField] private LayerMask _itemLayer;
+        [SerializeField] private LayerMask _interactObjectLayer;
+        [SerializeField] private float _rayDistance;
+        private Ray _ray;
+        private RaycastHit _hit;
+        public RaycastHit Hit => _hit;
+        public bool IsRayHit { get; private set; }
         public GameObject HitObj { get; private set; }
-        private IInteractable iinteractable;
+        private IInteractable _interactable;
 
         void Update()
         {
-            ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
-            isRayHit = Physics.Raycast(ray, out hit, RayDistance, ItemLayer) ?
-            Physics.Raycast(ray, out hit, RayDistance, ItemLayer) : Physics.Raycast(ray, out hit, RayDistance, InteractObjectLayer);
+            _ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+            IsRayHit = Physics.Raycast(_ray, out _hit, _rayDistance, _itemLayer) ?
+            Physics.Raycast(_ray, out _hit, _rayDistance, _itemLayer) : Physics.Raycast(_ray, out _hit, _rayDistance, _interactObjectLayer);
 
-            HitObj = isRayHit ? hit.collider.gameObject : null;
+            HitObj = IsRayHit ? _hit.collider.gameObject : null;
 
-            if (HitObj != null && HitObj.TryGetComponent<IInteractable>(out iinteractable))
-                iinteractable.Select();
+            if (HitObj != null && HitObj.TryGetComponent<IInteractable>(out _interactable))
+                _interactable.Select();
 
-            if (!isRayHit && iinteractable != null)
+            if (!IsRayHit && _interactable != null)
             {
-                iinteractable.UnSelect();
-                iinteractable = null;
+                _interactable.UnSelect();
+                _interactable = null;
             }
         }
     }

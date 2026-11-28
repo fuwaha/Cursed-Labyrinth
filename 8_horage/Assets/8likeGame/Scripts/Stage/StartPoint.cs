@@ -1,6 +1,10 @@
 using UnityEngine;
 
-public class StartPoint : MonoBehaviour
+namespace _8likeGame.Scripts.Stage
 {
-    [SerializeField] public Transform ConnectPoint;
+    public class StartPoint : MonoBehaviour
+    {
+        [SerializeField] private Transform _connectPoint;
+        public Transform ConnectPoint => _connectPoint;
+    }
 }

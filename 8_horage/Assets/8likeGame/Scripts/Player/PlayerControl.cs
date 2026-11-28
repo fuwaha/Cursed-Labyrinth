@@ -1,43 +1,44 @@
 using _8likeGame.Scripts.Item;
+using _8likeGame.Scripts.Stage;
 using UnityEngine;
 
 namespace _8likeGame.Scripts.Player
 {
-    public class PlayerControll : MonoBehaviour
+    public class PlayerControl : MonoBehaviour
     {
-        [SerializeField] private Camera FPC;
-        private Vector3 spawnPoint;
-        private CameraControll _cameraController;
-        private int scrollpos;
-        private int MaxScrollPos;
-        private int scrollPos
+        [SerializeField] private Camera _fpc;
+        private Vector3 _spawnPoint;
+        private CameraControl _cameraController;
+        private int _scrollPos;
+        private int _maxScrollPos;
+        private int ScrollPos
         {
-            get => scrollpos;
-            set => scrollpos = Mathf.Clamp(value, 0,  MaxScrollPos);
+            get => _scrollPos;
+            set => _scrollPos = Mathf.Clamp(value, 0,  _maxScrollPos);
         }
 
         [SerializeField] private float _moveSpeed;
-        [SerializeField] private float _SprintMoveSpeed;
+        [SerializeField] private float _sprintMoveSpeed;
 
         private void Awake()
         {
-            _cameraController = FPC.GetComponent<CameraControll>();
-            spawnPoint = transform.position;
+            _cameraController = _fpc.GetComponent<CameraControl>();
+            _spawnPoint = transform.position;
         }
 
         /// <summary>
         ///     入力に基づく移動処理
         /// </summary>
         /// <param name="vectorXZ"></param>
-        /// 
+        ///
         public void Move(Vector2 vectorXZ, bool isSprinting, bool isMoving, PlayerStatus playerStatus)
         {
             var magnitude = vectorXZ.magnitude;
 
             // カメラ方向の移動ベクトル計算
             var moveDirection =
-                FPC.transform.right * vectorXZ.x +
-                FPC.transform.forward * vectorXZ.y;
+                _fpc.transform.right * vectorXZ.x +
+                _fpc.transform.forward * vectorXZ.y;
             moveDirection.y = 0;
             moveDirection.Normalize();
 
@@ -46,8 +47,8 @@ namespace _8likeGame.Scripts.Player
             //移動処理
             if (isSprinting && isMoving && !playerStatus.IsExhausted)
             {
-                playerStatus.running();
-                move *= _SprintMoveSpeed;
+                playerStatus.Running();
+                move *= _sprintMoveSpeed;
             }
             else if (!isSprinting || !isMoving)
             {
@@ -64,32 +65,32 @@ namespace _8likeGame.Scripts.Player
 
         public void ReSpawn()
         {
-            transform.position = spawnPoint;
+            transform.position = _spawnPoint;
             _cameraController.InitializeCameraRotation();
         }
 
         //インタラクト
-        public void Interact(bool interact, int Scroll, GameObject HitObj, ItemInventory itemInventory)
+        public void Interact(bool isInteractPressed, int scroll, GameObject hitObj, ItemInventory itemInventory)
         {
-            MaxScrollPos = itemInventory.GetInventoryCount - 1;
-            scrollPos += Scroll;
+            _maxScrollPos = itemInventory.GetInventoryCount - 1;
+            ScrollPos += scroll;
 
-            if (!interact)
+            if (!isInteractPressed)
                 return;
 
-            if (HitObj != null)
+            if (hitObj != null)
             {
-                if (HitObj.TryGetComponent<IInteractObject>(out var interactObject))
+                if (hitObj.TryGetComponent<IInteractObject>(out var interactObject))
                 {
                     interactObject.OnActivate();
                     return;
                 }
 
-                itemInventory.AddInventry(HitObj);
+                itemInventory.AddInventory(hitObj);
             }
             else
             {
-                itemInventory.UseItem(scrollPos);
+                itemInventory.UseItem(ScrollPos);
             }
         }
     }

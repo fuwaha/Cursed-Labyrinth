@@ -7,71 +7,73 @@ namespace _8likeGame.Scripts.Player
 {
     public class PlayerStatus : MonoBehaviour
     {
-        public int HP;
-        public int MaxHP;
+        [SerializeField] private int _hp;
+        [SerializeField] private int _maxHp;
+        public int HP => _hp;
+        public int MaxHP => _maxHp;
 
-        [SerializeField] private float MaxStrength;
-        [SerializeField] private float DrainStrength;
-        [SerializeField] private float RecoverStrength;
-        [SerializeField] private LayerMask SafeZoneLayer;
-        [SerializeField] private float Strength;
-        [SerializeField] private Animator PlayerDetectAnimation;
-        public float GetStrength() => Strength;
-        public bool IsExhausted => Strength <= 0;
-        public bool OnSafeZone { get; private set; } = true;
-        public static event Action<Transform> ReturnPlayerTransform;
-        public event Action OnStrengthChenged;
+        [SerializeField] private float _maxStrength;
+        [SerializeField] private float _drainStrength;
+        [SerializeField] private float _recoverStrength;
+        [SerializeField] private LayerMask _safeZoneLayer;
+        [SerializeField] private float _strength;
+        [SerializeField] private Animator _playerDetectAnimation;
+        public float GetStrength() => _strength;
+        public bool IsExhausted => _strength <= 0;
+        public bool IsOnSafeZone { get; private set; } = true;
+        public static event Action<Transform> OnReturnPlayerTransform;
+        public event Action OnStrengthChanged;
         private void OnReturnTransform()
         {
-            PlayerDetectAnimation.SetTrigger("Detect");
-            ReturnPlayerTransform?.Invoke(transform);
+            _playerDetectAnimation.SetTrigger("Detect");
+            OnReturnPlayerTransform?.Invoke(transform);
         }
 
         void OnEnable()
         {
-            PlayerDetector.PlayerInSight += OnReturnTransform;
+            PlayerDetector.OnPlayerInSight += OnReturnTransform;
         }
 
         void OnDisable()
         {
-            PlayerDetector.PlayerInSight -= OnReturnTransform;
+            PlayerDetector.OnPlayerInSight -= OnReturnTransform;
         }
 
         void Start()
         {
-            Strength = MaxStrength;
+            _strength = _maxStrength;
         }
 
         void OnTriggerEnter(Collider other)
         {
-            if (((1 << other.gameObject.layer) & SafeZoneLayer) != 0)
-                OnSafeZone = true;
+            if (((1 << other.gameObject.layer) & _safeZoneLayer) != 0)
+                IsOnSafeZone = true;
         }
 
         void OnTriggerExit(Collider other)
         {
-            if (((1 << other.gameObject.layer) & SafeZoneLayer) != 0)
-                OnSafeZone = false;
+            if (((1 << other.gameObject.layer) & _safeZoneLayer) != 0)
+                IsOnSafeZone = false;
         }
 
-        public void running()
+        public void Running()
         {
-            Strength = math.clamp(Strength, 0, MaxStrength);
-            Strength -= DrainStrength * Time.deltaTime;
-            OnStrengthChenged?.Invoke();
+            _strength = math.clamp(_strength, 0, _maxStrength);
+            _strength -= _drainStrength * Time.deltaTime;
+            OnStrengthChanged?.Invoke();
         }
 
         public void Recover()
         {
-            if (Strength < MaxStrength)
+            if (_strength < _maxStrength)
             {
-                Strength = math.clamp(Strength, 0, MaxStrength);
-                Strength += RecoverStrength * Time.deltaTime;
-                OnStrengthChenged?.Invoke();
+                _strength = math.clamp(_strength, 0, _maxStrength);
+                _strength += _recoverStrength * Time.deltaTime;
+                OnStrengthChanged?.Invoke();
                 return;
             }
 
-            Strength = (int)Strength;
+            _strength = (int)_strength;
         }
     }
 }

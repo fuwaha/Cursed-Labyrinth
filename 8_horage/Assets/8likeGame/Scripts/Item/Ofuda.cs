@@ -5,29 +5,29 @@ namespace _8likeGame.Scripts.Item
 {
     public class Ofuda : MonoBehaviour, IItem,IInteractable
     {
-        [SerializeField] private ItemInfo.ItemName itemName;
-        private MeshRenderer meshRenderer;
+        [SerializeField] private ItemInfo.ItemName _itemName;
+        private MeshRenderer _meshRenderer;
 
-        public ItemInfo.ItemName GetItemName() => itemName;
+        public ItemInfo.ItemName GetItemName() => _itemName;
         void Start()
         {
-            meshRenderer = GetComponent<MeshRenderer>();
+            _meshRenderer = GetComponent<MeshRenderer>();
         }
 
         public void PickUp()
         {
             gameObject.SetActive(false);
-            Debug.Log(itemName + "が拾われました");
+            Debug.Log(_itemName + "が拾われました");
         }
 
         public void Use()
         {
-            Debug.Log(itemName + "が使われました");
+            Debug.Log(_itemName + "が使われました");
         }
 
         public void Select()
         {
-            foreach (var material in meshRenderer.materials)
+            foreach (var material in _meshRenderer.materials)
             {
                 material.SetColor
                 (
@@ -39,7 +39,7 @@ namespace _8likeGame.Scripts.Item
 
         public void UnSelect()
         {
-            foreach (var material in meshRenderer.materials)
+            foreach (var material in _meshRenderer.materials)
             {
                 material.SetColor
                 (

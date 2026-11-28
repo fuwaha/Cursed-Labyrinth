@@ -82,7 +82,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae42564af5acde499d90a4d97ba923f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fusuma
-  DoorAnimator: {fileID: 4238753236924817854}
+  _doorAnimator: {fileID: 4238753236924817854}
 --- !u!33 &7232127328400134937
 MeshFilter:
   m_ObjectHideFlags: 0

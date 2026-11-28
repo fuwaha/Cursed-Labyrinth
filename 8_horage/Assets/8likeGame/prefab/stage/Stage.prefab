@@ -44,8 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c92ed0887e0ce249b37ff59e16c14b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Stage.StageRendarer
-  tilePrefab: {fileID: 4705546850880847945, guid: 453c452a1ed6b71469346141db4558f3, type: 3}
-  ofudaPrefab: {fileID: 4369709084454224469, guid: 61eac0ed402f9354480f7ae192729b53, type: 3}
-  StartPointPrefab: {fileID: 717976779504052150, guid: 2efef3c6a6974b1479cbce5f7290db07, type: 3}
-  StagePrefab: {fileID: 1659617873224696259, guid: e283d6949235d30468c71298e1b7091e, type: 3}
-  EntityPrefab: {fileID: 3865832099700690508, guid: 124f5d3436743664c8f74464ecac7f76, type: 3}
+  _tilePrefab: {fileID: 4705546850880847945, guid: 453c452a1ed6b71469346141db4558f3, type: 3}
+  _ofudaPrefab: {fileID: 4369709084454224469, guid: 61eac0ed402f9354480f7ae192729b53, type: 3}
+  _startPointPrefab: {fileID: 717976779504052150, guid: 2efef3c6a6974b1479cbce5f7290db07, type: 3}
+  _stagePrefab: {fileID: 1659617873224696259, guid: e283d6949235d30468c71298e1b7091e, type: 3}
+  _entityPrefab: {fileID: 3865832099700690508, guid: 124f5d3436743664c8f74464ecac7f76, type: 3}

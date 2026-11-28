@@ -2,56 +2,60 @@ using _8likeGame.Scripts.Item;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using _8likeGame.Scripts.Managers;
 using _8likeGame.Scripts.Player;
 
-public class StatusUI : MonoBehaviour
+namespace _8likeGame.Scripts.UI
 {
-    [SerializeField] private PlayerStatus playerStatus;
-    [SerializeField] private ItemInventory itemInventory;
-    [SerializeField] private TextMeshProUGUI OfudaCountText;
-    [SerializeField] private Image UIs;
-    [SerializeField] private Image StrengthBarImage;
-
-    void OnEnable()
+    public class StatusUI : MonoBehaviour
     {
-        playerStatus.OnStrengthChenged += UpdateStrengthBar;
-        itemInventory.OnPickUpItem += UpdateOfudaCount;
+        [SerializeField] private PlayerStatus _playerStatus;
+        [SerializeField] private ItemInventory _itemInventory;
+        [SerializeField] private TextMeshProUGUI _ofudaCountText;
+        [SerializeField] private Image _uis;
+        [SerializeField] private Image _strengthBarImage;
 
-        GameManager.Instance.OnPausing += UnActiveStatusUI;
-        GameManager.Instance.ExitPause += ActiveStatusUI;
-    }
-
-    void OnDisable()
-    {
-        playerStatus.OnStrengthChenged -= UpdateStrengthBar;
-        itemInventory.OnPickUpItem -= UpdateOfudaCount;
-
-        GameManager.Instance.OnPausing -= UnActiveStatusUI;
-        GameManager.Instance.ExitPause -= ActiveStatusUI;
-    }
-    private void UnActiveStatusUI() => UIs.gameObject.SetActive(false);
-    private void ActiveStatusUI() => UIs.gameObject.SetActive(true);
-
-
-    void Start()
-    {
-        OfudaCountText.text =
-        itemInventory.GetItemCount(ItemInfo.ItemName.Ofuda).ToString() + "/5";
-    }
-
-    private void UpdateOfudaCount(ItemInfo.ItemName itemName)
-    {
-        OfudaCountText.text =
-        itemInventory.GetItemCount(ItemInfo.ItemName.Ofuda).ToString() + "/5";
-    }
-
-    private void UpdateStrengthBar()
-    {
-        if (playerStatus.GetStrength() < 1f)
+        void OnEnable()
         {
-            StrengthBarImage.fillAmount = 0;
-            return;
+            _playerStatus.OnStrengthChanged += UpdateStrengthBar;
+            _itemInventory.OnPickUpItem += UpdateOfudaCount;
+
+            GameManager.Instance.OnPausing += UnActiveStatusUI;
+            GameManager.Instance.OnExitPause += ActiveStatusUI;
         }
-        StrengthBarImage.fillAmount = playerStatus.GetStrength() * 0.01f;
+
+        void OnDisable()
+        {
+            _playerStatus.OnStrengthChanged -= UpdateStrengthBar;
+            _itemInventory.OnPickUpItem -= UpdateOfudaCount;
+
+            GameManager.Instance.OnPausing -= UnActiveStatusUI;
+            GameManager.Instance.OnExitPause -= ActiveStatusUI;
+        }
+        private void UnActiveStatusUI() => _uis.gameObject.SetActive(false);
+        private void ActiveStatusUI() => _uis.gameObject.SetActive(true);
+
+
+        void Start()
+        {
+            _ofudaCountText.text =
+            _itemInventory.GetItemCount(ItemInfo.ItemName.Ofuda).ToString() + "/5";
+        }
+
+        private void UpdateOfudaCount(ItemInfo.ItemName itemName)
+        {
+            _ofudaCountText.text =
+            _itemInventory.GetItemCount(ItemInfo.ItemName.Ofuda).ToString() + "/5";
+        }
+
+        private void UpdateStrengthBar()
+        {
+            if (_playerStatus.GetStrength() < 1f)
+            {
+                _strengthBarImage.fillAmount = 0;
+                return;
+            }
+            _strengthBarImage.fillAmount = _playerStatus.GetStrength() * 0.01f;
+        }
     }
 }

@@ -50,14 +50,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d5e4389917f8df4db413d20e249175b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  startState: 0
-  gameMode: 0
-  sceneContoller: {fileID: 2622253428360899978}
-  stageManager: {fileID: 7638074860551767927}
-  playerManager: {fileID: 0}
-  inputController: {fileID: 6374269570018167200}
-  uiManager: {fileID: 4586256927607431640}
-  audioManager: {fileID: 5473489939996751681}
+  _startState: 0
+  _gameMode: 0
+  _sceneController: {fileID: 2622253428360899978}
+  _stageManager: {fileID: 7638074860551767927}
+  _inputController: {fileID: 6374269570018167200}
+  _uiManager: {fileID: 4586256927607431640}
+  _audioManager: {fileID: 5473489939996751681}
 --- !u!1 &1533581423168569103
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,7 +323,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b351eeaab282b2d4a93adfd30c3911cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  SEClips: []
+  _seClips: []
 --- !u!82 &9129677983684740593
 AudioSource:
   m_ObjectHideFlags: 0
@@ -468,8 +467,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 054cdae38c321dd468cc9a08d9471a9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  fadeAnimator: {fileID: 2750844968162891885}
-  fadeImage: {fileID: 5910534366327741035}
+  _fadeAnimator: {fileID: 2750844968162891885}
+  _fadeImage: {fileID: 5910534366327741035}
 --- !u!95 &2750844968162891885
 Animator:
   serializedVersion: 7

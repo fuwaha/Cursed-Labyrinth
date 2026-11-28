@@ -7,68 +7,68 @@ namespace _8likeGame.Scripts.Player
     public class PlayerInput : MonoBehaviour
     {
         private InputSystem_Actions _actions;
-        private InputSystem_Actions.PlayerActions _PlayerinputAction;
-        private InputSystem_Actions.GlobalActions _GlobalAction;
+        private InputSystem_Actions.PlayerActions _playerInputAction;
+        private InputSystem_Actions.GlobalActions _globalAction;
 
         /// <summary>
         ///     マウスを使用しているならtrue
         ///     移動量がマウス由来の際はdeltaTimeを乗算しないようにするために使用
         /// </summary>
-        public bool IsUsingMouse => _PlayerinputAction.Look.activeControl?.device is Mouse;
+        public bool IsUsingMouse => _playerInputAction.Look.activeControl?.device is Mouse;
 
         public Vector2 LookRotation { get; set; }
         public Vector2 MoveDirection { get; private set; }
-        public bool ismoving => MoveDirection.magnitude > 0;
-        public bool Pause => _GlobalAction.Pause.triggered; 
-        private bool ScrollUp => _PlayerinputAction.ScrollUp.triggered;
-        private bool ScrollDown => _PlayerinputAction.ScrollDown.triggered;
+        public bool IsMoving => MoveDirection.magnitude > 0;
+        public bool IsPausePressed => _globalAction.Pause.triggered;
+        private bool IsScrollUp => _playerInputAction.ScrollUp.triggered;
+        private bool IsScrollDown => _playerInputAction.ScrollDown.triggered;
         public int Scroll
         {
             get
             {
-                if (ScrollUp)
+                if (IsScrollUp)
                     return 1;
-                if (ScrollDown)
+                if (IsScrollDown)
                     return -1;
 
                 return 0;
             }
         }
-        public bool Interact => _PlayerinputAction.Interact.triggered;
-        public bool Sprint => _PlayerinputAction.Sprint.IsPressed();
+        public bool IsInteract => _playerInputAction.Interact.triggered;
+        public bool IsSprint => _playerInputAction.Sprint.IsPressed();
 
         private void Awake()
         {
             _actions = new InputSystem_Actions();
-            _PlayerinputAction = _actions.Player;
-            _GlobalAction = _actions.Global;
+            _playerInputAction = _actions.Player;
+            _globalAction = _actions.Global;
         }
         private void OnEnable()
         {
             PlayInputMode();
-            GameManager.Instance.GameClear += InGameEndInputMode;
-            GameManager.Instance.GameOver += InGameEndInputMode;
+            GameManager.Instance.OnGameClear += InGameEndInputMode;
+            GameManager.Instance.OnGameOver += InGameEndInputMode;
 
             GameManager.Instance.OnPausing += PauseInputMode;
-            GameManager.Instance.ExitPause += PlayInputMode;
+            GameManager.Instance.OnExitPause += PlayInputMode;
         }
 
         private void OnDisable()
         {
             InGameEndInputMode();
 
-            GameManager.Instance.GameClear -= InGameEndInputMode;
-            GameManager.Instance.GameOver -= InGameEndInputMode;
+            GameManager.Instance.OnGameClear -= InGameEndInputMode;
+            GameManager.Instance.OnGameOver -= InGameEndInputMode;
 
             GameManager.Instance.OnPausing += PauseInputMode;
-            GameManager.Instance.ExitPause += PlayInputMode;
+            GameManager.Instance.OnExitPause += PlayInputMode;
         }
 
         //InGameが終了したとき(ゲームオーバー、クリア状態)のインプット制御
         public void InGameEndInputMode()
         {
-            _PlayerinputAction.Disable();
-            _GlobalAction.Disable();
+            _playerInputAction.Disable();
+            _globalAction.Disable();
             _actions.UI.Enable();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -77,8 +77,8 @@ namespace _8likeGame.Scripts.Player
         //ポーズ中のインプット制御
         public void PauseInputMode()
         {
-            _PlayerinputAction.Disable();
-            _GlobalAction.Enable();
+            _playerInputAction.Disable();
+            _globalAction.Enable();
             _actions.UI.Enable();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -87,8 +87,8 @@ namespace _8likeGame.Scripts.Player
         //InGame中のインプット制御
         public void PlayInputMode()
         {
-            _PlayerinputAction.Enable();
-            _GlobalAction.Enable();
+            _playerInputAction.Enable();
+            _globalAction.Enable();
             _actions.UI.Disable();
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -96,8 +96,8 @@ namespace _8likeGame.Scripts.Player
 
         private void Update()
         {
-            MoveDirection = _PlayerinputAction.Move.ReadValue<Vector2>();
-            LookRotation = _PlayerinputAction.Look.ReadValue<Vector2>();
+            MoveDirection = _playerInputAction.Move.ReadValue<Vector2>();
+            LookRotation = _playerInputAction.Look.ReadValue<Vector2>();
         }
     }
 }

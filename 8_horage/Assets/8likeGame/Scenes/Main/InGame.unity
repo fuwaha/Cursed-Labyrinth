@@ -347,7 +347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6510e5a81f76fc14291ff919a0df3d2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetSelectObject
-  firstSelectedButton: {fileID: 1999761936}
+  _firstSelectedButton: {fileID: 1999761936}
 --- !u!1 &318673334
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,7 +432,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnSettingsButtonClicked
         m_Mode: 1
         m_Arguments:
@@ -924,7 +924,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6510e5a81f76fc14291ff919a0df3d2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetSelectObject
-  firstSelectedButton: {fileID: 986050739}
+  _firstSelectedButton: {fileID: 986050739}
 --- !u!1 &557132022
 GameObject:
   m_ObjectHideFlags: 0
@@ -1016,7 +1016,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6510e5a81f76fc14291ff919a0df3d2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetSelectObject
-  firstSelectedButton: {fileID: 1269880854}
+  _firstSelectedButton: {fileID: 1269880854}
 --- !u!1 &564901784
 GameObject:
   m_ObjectHideFlags: 0
@@ -1644,7 +1644,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnReturnTitleButtonClicked
         m_Mode: 1
         m_Arguments:
@@ -1777,7 +1777,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnReStartGameClicked
         m_Mode: 1
         m_Arguments:
@@ -2187,7 +2187,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnReSpawnPlayerClicked
         m_Mode: 1
         m_Arguments:
@@ -2320,7 +2320,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnReturnTitleButtonClicked
         m_Mode: 1
         m_Arguments:
@@ -2590,7 +2590,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnBackButtonClicked
         m_Mode: 1
         m_Arguments:
@@ -2896,18 +2896,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82fb47d462dc43242b9daa56fd61d9d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InGameUI
-  BackGroundImage: {fileID: 564901786}
-  PauseImage: {fileID: 209406325}
-  SettingsImage: {fileID: 2004548023}
-  GameOverImage: {fileID: 557132024}
-  GameClearImage: {fileID: 514882434}
-  volumeSlider: {fileID: 5860551582383433296}
-  XSSSlider: {fileID: 4532951405164997495}
-  YSSSlider: {fileID: 2819952885444549620}
-  BGMAudioSource: {fileID: 1805611364}
-  BGMText: {fileID: 5384950951686651837}
-  XSSSliderText: {fileID: 7987298595028708417}
-  YSSSliderText: {fileID: 3850273208084995238}
+  _backGroundImage: {fileID: 564901786}
+  _pauseImage: {fileID: 209406325}
+  _settingsImage: {fileID: 2004548023}
+  _gameOverImage: {fileID: 557132024}
+  _gameClearImage: {fileID: 514882434}
+  _volumeSlider: {fileID: 5860551582383433296}
+  _xssSlider: {fileID: 4532951405164997495}
+  _yssSlider: {fileID: 2819952885444549620}
+  _bgmAudioSource: {fileID: 1805611364}
+  _bgmText: {fileID: 5384950951686651837}
+  _xssSliderText: {fileID: 7987298595028708417}
+  _yssSliderText: {fileID: 3850273208084995238}
 --- !u!82 &1805611364
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3127,7 +3127,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnReturnGameButtonClicked
         m_Mode: 1
         m_Arguments:
@@ -3274,7 +3274,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6510e5a81f76fc14291ff919a0df3d2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetSelectObject
-  firstSelectedButton: {fileID: 8093748543981828583}
+  _firstSelectedButton: {fileID: 8093748543981828583}
 --- !u!1 &2064951519
 GameObject:
   m_ObjectHideFlags: 0
@@ -3496,7 +3496,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1805611363}
-        m_TargetAssemblyTypeName: InGameUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _8likeGame.Scripts.UI.InGameUI, Assembly-CSharp
         m_MethodName: OnReturnTitleButtonClicked
         m_Mode: 1
         m_Arguments:

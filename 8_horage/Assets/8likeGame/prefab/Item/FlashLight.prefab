@@ -156,7 +156,7 @@ Transform:
   m_GameObject: {fileID: 8509461052885665982}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.70710576, z: -0, w: 0.70710784}
-  m_LocalPosition: {x: -2.6930563, y: 0.731, z: 0.435}
+  m_LocalPosition: {x: -2.6930563, y: 0.7636, z: 0.435}
   m_LocalScale: {x: 12, y: 12, z: 12}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -175,8 +175,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 953294a08af4bde43bccb5632a71445c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Item.FlashLight
-  itemName: 2
-  lightObj: {fileID: 7981019561914720408}
+  _itemName: 2
+  _lightObj: {fileID: 7981019561914720408}
 --- !u!33 &3493925684701459338
 MeshFilter:
   m_ObjectHideFlags: 0

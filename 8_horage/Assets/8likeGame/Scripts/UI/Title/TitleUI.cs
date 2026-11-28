@@ -3,105 +3,108 @@ using UnityEngine;
 using UnityEngine.UI;
 using _8likeGame.Scripts.Managers;
 
-public class TitleUI : MonoBehaviour
+namespace _8likeGame.Scripts.UI
 {
-    [SerializeField] private Image StartImage;
-    [SerializeField] private Image SettingsImage;
-    [SerializeField] private Image HowToPlayImage;
-    [SerializeField] private Image ControlInfoImage;
-    [SerializeField] private Slider volumeSlider;
-    [SerializeField] private Slider XSSSlider;//ScrollSensitivityの略
-    [SerializeField] private Slider YSSSlider;
-    [SerializeField] private AudioSource BGMAudioSource;
-    [SerializeField] private TextMeshProUGUI BGMText;
-    [SerializeField] private TextMeshProUGUI XSSliderText;
-    [SerializeField] private TextMeshProUGUI YSSliderText;
-
-    void OnDisable()
+    public class TitleUI : MonoBehaviour
     {
-        GameManager.Instance.
-        _audioManager.SetVolume(volumeSlider.value);
-        GameManager.Instance._uiManager.
-        SetScrollSensitivity(new Vector2(XSSSlider.value, YSSSlider.value));
+        [SerializeField] private Image _startImage;
+        [SerializeField] private Image _settingsImage;
+        [SerializeField] private Image _howToPlayImage;
+        [SerializeField] private Image _controlInfoImage;
+        [SerializeField] private Slider _volumeSlider;
+        [SerializeField] private Slider _xssSlider;//ScrollSensitivityの略
+        [SerializeField] private Slider _yssSlider;
+        [SerializeField] private AudioSource _bgmAudioSource;
+        [SerializeField] private TextMeshProUGUI _bgmText;
+        [SerializeField] private TextMeshProUGUI _xsSliderText;
+        [SerializeField] private TextMeshProUGUI _ysSliderText;
 
-        volumeSlider.onValueChanged.RemoveListener(textUpdate);
-        XSSSlider.onValueChanged.RemoveListener(textUpdate);
-        YSSSlider.onValueChanged.RemoveListener(textUpdate);
-    }
-
-    void Start()
-    {
-        AllImageUnActive();
-        volumeSlider.value = GameManager.Instance._audioManager.volume;
-        BGMAudioSource.volume = GameManager.Instance._audioManager.volume;
-        XSSSlider.value = GameManager.Instance._uiManager.GetScrollSensitivity().x;
-        YSSSlider.value = GameManager.Instance._uiManager.GetScrollSensitivity().y;
-
-        textUpdate(volumeSlider.value);//引数は適当にいれてるだけ、意味ない
-
-        volumeSlider.onValueChanged.AddListener(textUpdate);
-        XSSSlider.onValueChanged.AddListener(textUpdate);
-        YSSSlider.onValueChanged.AddListener(textUpdate);
-    }
-
-    private void AllImageUnActive()
-    {
-        for (int i = 0; i < transform.childCount; i++)
+        void OnDisable()
         {
-            //TitleUIの子オブジェクトのうち、StartImageだけは最初からアクティブにしておくため
-            if (i == 0)
-            {
-                transform.GetChild(i).gameObject.SetActive(true);
-                continue;
-            }
+            GameManager.Instance.
+            AudioManager.SetVolume(_volumeSlider.value);
+            GameManager.Instance.UIManager.
+            SetScrollSensitivity(new Vector2(_xssSlider.value, _yssSlider.value));
 
-            transform.GetChild(i).gameObject.SetActive(false);
+            _volumeSlider.onValueChanged.RemoveListener(TextUpdate);
+            _xssSlider.onValueChanged.RemoveListener(TextUpdate);
+            _yssSlider.onValueChanged.RemoveListener(TextUpdate);
         }
-    }
 
-    private void textUpdate(float value)
-    {
-        BGMText.text = volumeSlider.value.ToString("F1");
-        XSSliderText.text = XSSSlider.value.ToString("F1");
-        YSSliderText.text = YSSSlider.value.ToString("F1");
-    }
+        void Start()
+        {
+            AllImageUnActive();
+            _volumeSlider.value = GameManager.Instance.AudioManager.Volume;
+            _bgmAudioSource.volume = GameManager.Instance.AudioManager.Volume;
+            _xssSlider.value = GameManager.Instance.UIManager.GetScrollSensitivity().x;
+            _yssSlider.value = GameManager.Instance.UIManager.GetScrollSensitivity().y;
 
-    public void OnStartButtonClicked()
-    {
-        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.ButtonLong);
-        GameManager.Instance.StartGame();
-    }
-        
+            TextUpdate(_volumeSlider.value);//引数は適当にいれてるだけ、意味ない
 
-    public void OnSettingsButtonClicked()
-    {
-        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
-        StartImage.gameObject.SetActive(false);
-        SettingsImage.gameObject.SetActive(true);
-        ControlInfoImage.gameObject.SetActive(false);
-    }
+            _volumeSlider.onValueChanged.AddListener(TextUpdate);
+            _xssSlider.onValueChanged.AddListener(TextUpdate);
+            _yssSlider.onValueChanged.AddListener(TextUpdate);
+        }
 
-    public void OnHowToPlayButtonClicked()
-    {
-        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
-        StartImage.gameObject.SetActive(false);
-        HowToPlayImage.gameObject.SetActive(true);
-    }
+        private void AllImageUnActive()
+        {
+            for (int i = 0; i < transform.childCount; i++)
+            {
+                //TitleUIの子オブジェクトのうち、StartImageだけは最初からアクティブにしておくため
+                if (i == 0)
+                {
+                    transform.GetChild(i).gameObject.SetActive(true);
+                    continue;
+                }
 
-    public void OnControlInfoButtonClicked()
-    {
-        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
-        StartImage.gameObject.SetActive(false);
-        SettingsImage.gameObject.SetActive(false);
-        ControlInfoImage.gameObject.SetActive(true);
-    }
+                transform.GetChild(i).gameObject.SetActive(false);
+            }
+        }
 
-    public void OnBackButtonClicked()
-    {
-        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
-        StartImage.gameObject.SetActive(true);
-        SettingsImage.gameObject.SetActive(false);
-        ControlInfoImage.gameObject.SetActive(false);
-        HowToPlayImage.gameObject.SetActive(false);
+        private void TextUpdate(float value)
+        {
+            _bgmText.text = _volumeSlider.value.ToString("F1");
+            _xsSliderText.text = _xssSlider.value.ToString("F1");
+            _ysSliderText.text = _yssSlider.value.ToString("F1");
+        }
+
+        public void OnStartButtonClicked()
+        {
+            GameManager.Instance.AudioManager.SEPlay(AudioManager.SE.ButtonLong);
+            GameManager.Instance.StartGame();
+        }
+
+
+        public void OnSettingsButtonClicked()
+        {
+            GameManager.Instance.AudioManager.SEPlay(AudioManager.SE.Button);
+            _startImage.gameObject.SetActive(false);
+            _settingsImage.gameObject.SetActive(true);
+            _controlInfoImage.gameObject.SetActive(false);
+        }
+
+        public void OnHowToPlayButtonClicked()
+        {
+            GameManager.Instance.AudioManager.SEPlay(AudioManager.SE.Button);
+            _startImage.gameObject.SetActive(false);
+            _howToPlayImage.gameObject.SetActive(true);
+        }
+
+        public void OnControlInfoButtonClicked()
+        {
+            GameManager.Instance.AudioManager.SEPlay(AudioManager.SE.Button);
+            _startImage.gameObject.SetActive(false);
+            _settingsImage.gameObject.SetActive(false);
+            _controlInfoImage.gameObject.SetActive(true);
+        }
+
+        public void OnBackButtonClicked()
+        {
+            GameManager.Instance.AudioManager.SEPlay(AudioManager.SE.Button);
+            _startImage.gameObject.SetActive(true);
+            _settingsImage.gameObject.SetActive(false);
+            _controlInfoImage.gameObject.SetActive(false);
+            _howToPlayImage.gameObject.SetActive(false);
+        }
     }
 }

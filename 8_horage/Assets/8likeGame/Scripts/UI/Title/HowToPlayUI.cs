@@ -3,66 +3,69 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using _8likeGame.Scripts.Managers;
 
-public class HowToPlayUI : MonoBehaviour
+namespace _8likeGame.Scripts.UI
 {
-    private int pageNum;
-    private SetSelectObject setSelectObject;
-    [SerializeField] private List<Button> BackButtons;
-
-    void Awake()
+    public class HowToPlayUI : MonoBehaviour
     {
-        setSelectObject = GetComponent<SetSelectObject>();
-        setSelectObject.SetFirstSelectedButton(BackButtons[0].gameObject);
-    }
+        private int _pageNum;
+        private SetSelectObject _setSelectObject;
+        [SerializeField] private List<Button> _backButtons;
 
-    void OnEnable()
-    {
-        AllImageUnActive();
-        pageNum = 1;
-    }
-
-    private void AllImageUnActive()
-    {
-        for (int i = 1; i < transform.childCount; i++)
+        void Awake()
         {
-            //HowToPlayUIの子オブジェクトのうち、FirstPageImageだけは最初からアクティブにしておくため
-            if (i == 1)
-            {
-                transform.GetChild(i).gameObject.SetActive(true);
-                continue;
-            }
-
-            transform.GetChild(i).gameObject.SetActive(false);
+            _setSelectObject = GetComponent<SetSelectObject>();
+            _setSelectObject.SetFirstSelectedButton(_backButtons[0].gameObject);
         }
-    }
 
-    //ページを進ませる
-    public void NextPage()
-    {
-        if (pageNum >= transform.childCount - 1)
-            return;
+        void OnEnable()
+        {
+            AllImageUnActive();
+            _pageNum = 1;
+        }
 
-        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
+        private void AllImageUnActive()
+        {
+            for (int i = 1; i < transform.childCount; i++)
+            {
+                //HowToPlayUIの子オブジェクトのうち、FirstPageImageだけは最初からアクティブにしておくため
+                if (i == 1)
+                {
+                    transform.GetChild(i).gameObject.SetActive(true);
+                    continue;
+                }
 
-        transform.GetChild(pageNum).gameObject.SetActive(false);
-        pageNum++;
-        pageNum = Mathf.Clamp(pageNum, 0, transform.childCount - 1);
-        transform.GetChild(pageNum).gameObject.SetActive(true);
-        setSelectObject.SetFirstSelectedButton(BackButtons[pageNum - 1].gameObject);
-    }
+                transform.GetChild(i).gameObject.SetActive(false);
+            }
+        }
 
-    // ひとつ前のページに戻る
-    public void BackPage()
-    {
-        if (pageNum <= 0)
-            return;
+        //ページを進ませる
+        public void NextPage()
+        {
+            if (_pageNum >= transform.childCount - 1)
+                return;
 
-        GameManager.Instance._audioManager.SEPlay(AudioManager.SE.Button);
+            GameManager.Instance.AudioManager.SEPlay(AudioManager.SE.Button);
 
-        transform.GetChild(pageNum).gameObject.SetActive(false);
-        pageNum--;
-        pageNum = Mathf.Clamp(pageNum, 0, transform.childCount - 1);
-        transform.GetChild(pageNum).gameObject.SetActive(true);
-        setSelectObject.SetFirstSelectedButton(BackButtons[pageNum].gameObject);
+            transform.GetChild(_pageNum).gameObject.SetActive(false);
+            _pageNum++;
+            _pageNum = Mathf.Clamp(_pageNum, 0, transform.childCount - 1);
+            transform.GetChild(_pageNum).gameObject.SetActive(true);
+            _setSelectObject.SetFirstSelectedButton(_backButtons[_pageNum - 1].gameObject);
+        }
+
+        // ひとつ前のページに戻る
+        public void BackPage()
+        {
+            if (_pageNum <= 0)
+                return;
+
+            GameManager.Instance.AudioManager.SEPlay(AudioManager.SE.Button);
+
+            transform.GetChild(_pageNum).gameObject.SetActive(false);
+            _pageNum--;
+            _pageNum = Mathf.Clamp(_pageNum, 0, transform.childCount - 1);
+            transform.GetChild(_pageNum).gameObject.SetActive(true);
+            _setSelectObject.SetFirstSelectedButton(_backButtons[_pageNum].gameObject);
+        }
     }
 }

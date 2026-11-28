@@ -1,37 +1,38 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using _8likeGame.Scripts.Managers;
 
 namespace _8likeGame.Scripts.Player
 {
-    public class CameraControll : MonoBehaviour
+    public class CameraControl : MonoBehaviour
     {
         private float _xRotation = 0f;
         private float _yRotation = 0f;
-        [SerializeField]private float YcameraSpeed = 100f;
-        [SerializeField]private float XcameraSpeed = 100f;
-        private Vector2 cameraSpeedMultiplier;
+        [SerializeField]private float _yCameraSpeed = 100f;
+        [SerializeField]private float _xCameraSpeed = 100f;
+        private Vector2 _cameraSpeedMultiplier;
 
         void OnEnable()
         {
-            GameManager.Instance._uiManager.UpdateScrollSensitivity +=
-                UpdatecameraSpeedMultiplier;
+            GameManager.Instance.UIManager.OnUpdateScrollSensitivity +=
+                UpdateCameraSpeedMultiplier;
         }
 
         void OnDisable()
         {
-            GameManager.Instance._uiManager.UpdateScrollSensitivity -=
-                UpdatecameraSpeedMultiplier;
+            GameManager.Instance.UIManager.OnUpdateScrollSensitivity -=
+                UpdateCameraSpeedMultiplier;
         }
 
         void Start()
         {
             transform.rotation = Quaternion.Euler(0f, 0f, 0f);
-            cameraSpeedMultiplier =
-                GameManager.Instance._uiManager.GetScrollSensitivity();
+            _cameraSpeedMultiplier =
+                GameManager.Instance.UIManager.GetScrollSensitivity();
         }
 
-        private void UpdatecameraSpeedMultiplier() =>
-            cameraSpeedMultiplier = GameManager.Instance._uiManager.GetScrollSensitivity();
+        private void UpdateCameraSpeedMultiplier() =>
+            _cameraSpeedMultiplier = GameManager.Instance.UIManager.GetScrollSensitivity();
 
         /// <summary>
         ///     指定の回転速度でカメラを回転させる
@@ -39,10 +40,10 @@ namespace _8likeGame.Scripts.Player
         /// </summary>
         /// <param name="rotation"></param>
         /// <param name="useDeltaTime"></param>
-        /// 
+        ///
         public void RotateCamera(Vector2 rotation, bool useDeltaTime)
         {
-            rotation = new Vector2(rotation.x * XcameraSpeed * cameraSpeedMultiplier.x, rotation.y * YcameraSpeed * cameraSpeedMultiplier.y);
+            rotation = new Vector2(rotation.x * _xCameraSpeed * _cameraSpeedMultiplier.x, rotation.y * _yCameraSpeed * _cameraSpeedMultiplier.y);
 
             if (useDeltaTime)
                 rotation *= 5f * Time.deltaTime * 100f;

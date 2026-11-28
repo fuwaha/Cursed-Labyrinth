@@ -3391,12 +3391,11 @@ Transform:
   m_GameObject: {fileID: 2801208183414454597}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -1.98}
+  m_LocalPosition: {x: 0, y: 0, z: -2.422}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5522097579626398256}
-  - {fileID: 5981544047536201551}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &16384578162632790
@@ -3411,12 +3410,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0db78300d5d903248b7a49c57d4f09d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDetector
-  viewDistance: 6
-  viewAngle: 200
-  targetLayer:
+  _viewDistance: 6
+  _viewAngle: 200
+  _targetLayer:
     serializedVersion: 2
     m_Bits: 128
-  obstacleLayer:
+  _obstacleLayer:
     serializedVersion: 2
     m_Bits: 256
 --- !u!114 &8161024868302182219
@@ -3431,9 +3430,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a628db6de886b241b1ef0b7b7fe1369, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kao
-  speed: 1.5
-  chaseSpeed: 2.5
-  chaseTime: 3
+  _speed: 1.5
+  _chaseSpeed: 2.5
+  _chaseTime: 3
 --- !u!136 &2045482667339527182
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -10242,65 +10241,3 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.00046733994, y: 0.023550346, z: -0.000673971}
     m_Extent: {x: 0.0018439856, y: 0.023550406, z: 0.0012363688}
   m_DirtyAABB: 0
---- !u!1001 &6091135967392053412
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 5056875104185496259}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.88684785
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.00000002272077
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.37241662
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 9a2a115d819e45549a96853481431175, type: 3}
-      propertyPath: m_Name
-      value: DiedMonster (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9a2a115d819e45549a96853481431175, type: 3}
---- !u!4 &5981544047536201551 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a2a115d819e45549a96853481431175, type: 3}
-  m_PrefabInstance: {fileID: 6091135967392053412}
-  m_PrefabAsset: {fileID: 0}

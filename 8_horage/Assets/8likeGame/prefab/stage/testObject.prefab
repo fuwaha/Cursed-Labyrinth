@@ -333,18 +333,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb980fd9d88432d4c8ccd03a7a614244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageInfo
-  UpPoint: {fileID: 0}
-  DownPoint: {fileID: 0}
-  RightPoint: {fileID: 0}
-  LeftPoint: {fileID: 0}
-  UpFusuma: {fileID: 0}
-  DownFusuma: {fileID: 0}
-  RightFusuma: {fileID: 0}
-  LeftFusuma: {fileID: 0}
-  UpOpenFusuma: {fileID: 0}
-  DownOpenFusuma: {fileID: 0}
-  RightOpenFusuma: {fileID: 0}
-  LeftOpenFusuma: {fileID: 0}
+  _upPoint: {fileID: 0}
+  _downPoint: {fileID: 0}
+  _rightPoint: {fileID: 0}
+  _leftPoint: {fileID: 0}
+  _upWalls: {fileID: 0}
+  _downWalls: {fileID: 0}
+  _rightWalls: {fileID: 0}
+  _leftWalls: {fileID: 0}
+  _setEntityPos: {fileID: 0}
+  _setOfudaPoints: []
 --- !u!1 &5915245354108774339
 GameObject:
   m_ObjectHideFlags: 0

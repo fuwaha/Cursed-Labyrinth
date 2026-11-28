@@ -599,7 +599,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a352399fdaeb69c4ab3da9153a967904, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SendStartPoint
-  ConnectPoint: {fileID: 7005029381328580356}
+  _connectPoint: {fileID: 7005029381328580356}
 --- !u!65 &8201495676767529120
 BoxCollider:
   m_ObjectHideFlags: 0

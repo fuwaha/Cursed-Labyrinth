@@ -1,4 +1,7 @@
-public interface IInteractObject
+namespace _8likeGame.Scripts.Stage
 {
-    void OnActivate();
+    public interface IInteractObject
+    {
+        void OnActivate();
+    }
 }

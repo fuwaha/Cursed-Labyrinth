@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4858568539645535176}
   - component: {fileID: 8624124895873710488}
   - component: {fileID: 6824029576619168003}
-  - component: {fileID: 5667516296903754880}
   m_Layer: 0
   m_Name: point
   m_TagString: MovePoint
@@ -76,18 +75,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 1, z: 15}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5667516296903754880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 168029007575506621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f099e6e53c2a124479520642ca3e7900, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovePoint
-  EntityLayer:
-    serializedVersion: 2
-    m_Bits: 1024

@@ -1,8 +1,8 @@
-namespace System
+namespace _8likeGame.Scripts.Common
 {
-    public class Shuffle
+    public class ArrayShuffler
     {
-        public static void shuffle<T>(T[] array)
+        public static void Shuffle<T>(T[] array)
         {
             for (int i = array.Length - 1; i > 0; i--)
             {

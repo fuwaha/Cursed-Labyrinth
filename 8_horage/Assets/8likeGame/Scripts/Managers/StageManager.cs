@@ -4,12 +4,12 @@ namespace _8likeGame.Scripts.Managers
 {
     public class StageManager : MonoBehaviour
     {
-        // [SerializeField] private StageGenerator stageGenerator;
-        // [SerializeField] private StageRenderer stageRenderer;
+        // [SerializeField] private StageGenerator _stageGenerator;
+        // [SerializeField] private StageRenderer _stageRenderer;
         // ステージデータを管理する変数
-        private StageData stageData = null;
-        public StageData GetStageData() => stageData;
-        public void SaveStageData(StageData data) => stageData = data;
-        public void ResetStageData() => stageData = null;
+        private StageData _stageData = null;
+        public StageData GetStageData() => _stageData;
+        public void SaveStageData(StageData data) => _stageData = data;
+        public void ResetStageData() => _stageData = null;
     }
 }

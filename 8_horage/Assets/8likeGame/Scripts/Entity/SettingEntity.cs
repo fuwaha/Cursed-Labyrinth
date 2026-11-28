@@ -6,33 +6,33 @@ namespace _8likeGame.Scripts.Entity
 {
     public class SettingEntity : MonoBehaviour
     {
-        private List<Transform> SetPoints = new List<Transform>();
+        private List<Transform> _setPoints = new List<Transform>();
         [Tooltip("エンティティの生成数指定")]
         //この先エンティティを増やすことがあれば処理を変える
-        [SerializeField] private int InstantiateEntityCount;
-        [SerializeField] private GameObject KaoPrefab;
+        [SerializeField] private int _instantiateEntityCount;
+        [SerializeField] private GameObject _kaoPrefab;
         public void Setting(StageRenderer stageRenderer)
         {
-            SetPoints = stageRenderer.SetEntityPoints;
+            _setPoints = stageRenderer.SetEntityPoints;
 
-            if (SetPoints.Count == 0) return;
-            for (int i = 0; i < InstantiateEntityCount; i++)
+            if (_setPoints.Count == 0) return;
+            for (int i = 0; i < _instantiateEntityCount; i++)
             {
-                int index = Random.Range(0, SetPoints.Count);
-                GameObject Entity = Instantiate(KaoPrefab, transform);
+                int index = Random.Range(0, _setPoints.Count);
+                GameObject entity = Instantiate(_kaoPrefab, transform);
 
-                var Kao = Entity.GetComponent<Kao>();
-                Kao.PleaseSettingEntity(this);
+                var kao = entity.GetComponent<Kao>();
+                kao.PleaseSettingEntity(this);
 
-                Entity.transform.position = SetPoints[index].position;
+                entity.transform.position = _setPoints[index].position;
             }
         }
 
         public Transform GetNextMovePoint()
         {
-            if (SetPoints.Count == 0) return null;
-            int index = Random.Range(0, SetPoints.Count);
-            return SetPoints[index];
+            if (_setPoints.Count == 0) return null;
+            int index = Random.Range(0, _setPoints.Count);
+            return _setPoints[index];
         }
     }
 }

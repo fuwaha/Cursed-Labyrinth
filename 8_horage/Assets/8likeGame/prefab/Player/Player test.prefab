@@ -55,10 +55,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c731b6d3e9b14c4aa2847dd952b7747, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Player.PlayerControll
-  FPC: {fileID: 2371947012766950100}
+  _fpc: {fileID: 2371947012766950100}
   _moveSpeed: 1.5
-  _SprintMoveSpeed: 3
-  lightObj: {fileID: 0}
+  _sprintMoveSpeed: 3
 --- !u!114 &5000798453632644239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,16 +94,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6651fa6407fc1aa448ec6cc1cbccc3c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
-  HP: 0
-  MaxHP: 0
-  MaxStrength: 100
-  DrainStrength: 20
-  RecoverStrength: 15
-  SafeZoneLayer:
+  _hp: 0
+  _maxHp: 0
+  _maxStrength: 100
+  _drainStrength: 20
+  _recoverStrength: 15
+  _safeZoneLayer:
     serializedVersion: 2
     m_Bits: 8
-  Strength: 0
-  PlayerDetectAnimation: {fileID: 2322724239846298790}
+  _strength: 0
+  _playerDetectAnimation: {fileID: 2322724239846298790}
 --- !u!114 &5652498721900890736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,8 +116,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71dd1bb494ca14b4c968c128e0302779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Item.ItemInventory
-  KeyItemNames: 01000000
-  itemHoldPos: {fileID: 3494618897216806034}
+  _keyItemNames: 01000000
+  _itemHoldPos: {fileID: 3494618897216806034}
 --- !u!114 &6135760471660172051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131,13 +130,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be2214f141f676948a5f65080aca4502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraRayCast
-  ItemLayer:
+  _itemLayer:
     serializedVersion: 2
     m_Bits: 512
-  InteractObjectLayer:
+  _interactObjectLayer:
     serializedVersion: 2
     m_Bits: 64
-  RayDistance: 2
+  _rayDistance: 2
 --- !u!135 &3400076549659321092
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -389,8 +388,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6976022bcf29d845ade2915f09a4733, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Player.CameraControll
-  YcameraSpeed: 0.2
-  XcameraSpeed: 0.2
+  _yCameraSpeed: 0.2
+  _xCameraSpeed: 0.2
 --- !u!20 &2371947012766950100
 Camera:
   m_ObjectHideFlags: 0
@@ -611,10 +610,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c964c7535dde48e458e30a99283175ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSE
-  playerInput: {fileID: 5000798453632644239}
-  playerStatus: {fileID: 8489718239123142459}
-  audioSource: {fileID: 5002191769326547227}
-  SEs:
+  _playerInput: {fileID: 5000798453632644239}
+  _playerStatus: {fileID: 8489718239123142459}
+  _audioSource: {fileID: 5002191769326547227}
+  _ses:
   - {fileID: 8300000, guid: 34a0e932c6cc6ab419a76153ce2a49fd, type: 3}
   - {fileID: 8300000, guid: b9f949073d0c4274a83a72407c622234, type: 3}
 --- !u!82 &5002191769326547227

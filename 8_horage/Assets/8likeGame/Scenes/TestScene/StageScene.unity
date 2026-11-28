@@ -285,9 +285,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 877c0563ed8e1cd4f9b8516f430cd526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_8likeGame.Scripts.Stage.StageGenerator
-  MaxSetOfudaCount: 5
-  stageWidth: 11
-  stageHeight: 13
+  _maxSetOfudaCount: 5
+  _stageWidth: 11
+  _stageHeight: 13
 --- !u!1001 &270638663000750779
 PrefabInstance:
   m_ObjectHideFlags: 0

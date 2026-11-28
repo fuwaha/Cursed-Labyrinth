@@ -2,9 +2,9 @@ namespace _8likeGame.Scripts.Stage
 {
     public class StageData
     {
-        public int _width { get; private set; }
-        public int _height { get; private set; }
-        private int[,] mapData;
+        public int Width { get; private set; }
+        public int Height { get; private set; }
+        private int[,] _mapData;
 
         public const int TYPE_WALL = 0;
         public const int TYPE_EMPTY = 1;
@@ -14,26 +14,26 @@ namespace _8likeGame.Scripts.Stage
 
         public void InitializeData(int width, int height)
         {
-            _width = width;
-            _height = height;
-            mapData = new int[width, height];
+            Width = width;
+            Height = height;
+            _mapData = new int[width, height];
         }
 
         public void InitializeMap(int width, int height, int defaultTileType)
         {
             InitializeData(width, height);
-            for (int x = 0; x < _width; x++)
+            for (int x = 0; x < Width; x++)
             {
-                for (int y = 0; y < _height; y++)
+                for (int y = 0; y < Height; y++)
                 {
-                    mapData[x, y] = defaultTileType;
+                    _mapData[x, y] = defaultTileType;
                 }
             }
         }
 
-        public bool IsInOfRenge(int x, int y)
+        public bool IsInRange(int x, int y)
         {
-            if (x >= 0 && x < _width && y >= 0 && y < _height)
+            if (x >= 0 && x < Width && y >= 0 && y < Height)
             {
                 return true;
             }
@@ -42,17 +42,17 @@ namespace _8likeGame.Scripts.Stage
 
         public void Set(int x, int y, int tileType)
         {
-            if (IsInOfRenge(x, y))
+            if (IsInRange(x, y))
             {
-                mapData[x, y] = tileType;
+                _mapData[x, y] = tileType;
             }
         }
 
         public int Get(int x, int y)
         {
-            if (IsInOfRenge(x, y))
+            if (IsInRange(x, y))
             {
-                return mapData[x, y];
+                return _mapData[x, y];
             }
             return -1; // 範囲外の場合は-1を返す
         }

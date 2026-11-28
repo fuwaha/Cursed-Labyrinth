@@ -5,13 +5,13 @@ namespace _8likeGame.Scripts.Managers
 {
     public class AudioManager : MonoBehaviour
     {
-        public float volume { get; private set; } = 0.5f; // デフォルトの音量を50に設定
-        public void SetVolume(float newVolume) => volume = newVolume;
-        private AudioSource audioSource;
+        public float Volume { get; private set; } = 0.5f; // デフォルトの音量を50に設定
+        public void SetVolume(float newVolume) => Volume = newVolume;
+        private AudioSource _audioSource;
 
         void Start()
         {
-            audioSource = GetComponent<AudioSource>();
+            _audioSource = GetComponent<AudioSource>();
         }
 
         public enum SE
@@ -19,9 +19,9 @@ namespace _8likeGame.Scripts.Managers
             Button,
             ButtonLong,
         }
-        [SerializeField] private List<AudioClip> SEClips;
+        [SerializeField] private List<AudioClip> _seClips;
 
-        public void SEPlay(SE se) { audioSource.PlayOneShot(SEClips[(int)se]); }
+        public void SEPlay(SE se) { _audioSource.PlayOneShot(_seClips[(int)se]); }
 
     }
 }

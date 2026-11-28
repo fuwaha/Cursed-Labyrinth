@@ -1,5 +1,8 @@
-public interface IInteractable
+namespace _8likeGame.Scripts.Item
 {
-    void Select();
-    void UnSelect();
+    public interface IInteractable
+    {
+        void Select();
+        void UnSelect();
+    }
 }

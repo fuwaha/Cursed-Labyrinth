@@ -1,29 +1,30 @@
 using UnityEngine;
 using UnityEngine.AI;
 using Cysharp.Threading.Tasks;
+using _8likeGame.Scripts.Managers;
 
 namespace _8likeGame.Scripts.Entity
 {
     public class Kao : MonoBehaviour
     {
-        private PlayerDetector playerDetector;
-        private NavMeshAgent agent;
-        private float GoingNextPointTime = 0f;
+        private PlayerDetector _playerDetector;
+        private NavMeshAgent _agent;
+        private float _goingNextPointTime = 0f;
 
-        [SerializeField] private float speed;
-        [SerializeField] private float chaseSpeed;
-        [SerializeField] private float chaseTime;
-        private SettingEntity settingEntity;
+        [SerializeField] private float _speed;
+        [SerializeField] private float _chaseSpeed;
+        [SerializeField] private float _chaseTime;
+        private SettingEntity _settingEntity;
 
-        private bool isPlayerInSight;
+        private bool _isPlayerInSight;
         public void PleaseSettingEntity(SettingEntity setting)
         {
-            settingEntity = setting;
+            _settingEntity = setting;
         }
 
-        private float dist;
+        private float _dist;
 
-        private bool isLosingPlayer;
+        private bool _isLosingPlayer;
 
         private enum State
         {
@@ -33,44 +34,44 @@ namespace _8likeGame.Scripts.Entity
             Stop,
         }
 
-        private State state;
+        private State _state;
 
         void OnEnable()
         {
-            GameManager.Instance.ReSpawn += ReStartMoving;
-            GameManager.Instance.GameOver += PlayerEated;
+            GameManager.Instance.OnReSpawn += ReStartMoving;
+            GameManager.Instance.OnGameOver += PlayerEaten;
         }
 
         void OnDisable()
         {
-            GameManager.Instance.ReSpawn -= ReStartMoving;
-            GameManager.Instance.GameOver -= PlayerEated;
+            GameManager.Instance.OnReSpawn -= ReStartMoving;
+            GameManager.Instance.OnGameOver -= PlayerEaten;
         }
 
         void Start()
         {
-            state = State.Idle;
-            agent = GetComponent<NavMeshAgent>();
-            playerDetector = GetComponent<PlayerDetector>();
+            _state = State.Idle;
+            _agent = GetComponent<NavMeshAgent>();
+            _playerDetector = GetComponent<PlayerDetector>();
 
-            agent.obstacleAvoidanceType =
+            _agent.obstacleAvoidanceType =
                 ObstacleAvoidanceType.NoObstacleAvoidance;
 
-            agent.speed = speed;
+            _agent.speed = _speed;
         }
 
         void Update()
         {
-            if (state == State.Stop) return;
+            if (_state == State.Stop) return;
 
-            //Debug.Log("dist:" + dist);
+            //Debug.Log("dist:" + _dist);
 
-            switch (state)
+            switch (_state)
             {
                 case State.Idle:
-                    GoingNextPointTime = 0f;
-                    isPlayerInSight = playerDetector.isPlayerInSight(transform, out dist);
-                    if (isPlayerInSight)
+                    _goingNextPointTime = 0f;
+                    _isPlayerInSight = _playerDetector.IsPlayerInSight(transform, out _dist);
+                    if (_isPlayerInSight)
                     {
                         StartChase();
                         return;
@@ -80,40 +81,40 @@ namespace _8likeGame.Scripts.Entity
                     break;
 
                 case State.Move:
-                    isPlayerInSight = playerDetector.isPlayerInSight(transform, out dist);
-                    if (isPlayerInSight)
+                    _isPlayerInSight = _playerDetector.IsPlayerInSight(transform, out _dist);
+                    if (_isPlayerInSight)
                     {
                         StartChase();
                         return;
                     }
 
-                    GoingNextPointTime += Time.deltaTime;
+                    _goingNextPointTime += Time.deltaTime;
 
-                    if ((!agent.pathPending &&
-                        agent.remainingDistance <= agent.stoppingDistance) ||
-                        GoingNextPointTime >= 120f)
+                    if ((!_agent.pathPending &&
+                        _agent.remainingDistance <= _agent.stoppingDistance) ||
+                        _goingNextPointTime >= 120f)
                     {
-                        state = State.Idle;
+                        _state = State.Idle;
                     }
                     break;
 
                 case State.Chase:
-                    isPlayerInSight = playerDetector.isPlayerInSight(transform, out dist);
-                    playerDetector.ChasePlayer(transform, agent);
+                    _isPlayerInSight = _playerDetector.IsPlayerInSight(transform, out _dist);
+                    _playerDetector.ChasePlayer(transform, _agent);
 
-                    if (dist <= 1.5f)
+                    if (_dist <= 1.5f)
                     {
-                        GameManager.Instance.OnGameOver();
+                        GameManager.Instance.EndGame();
                     }
 
-                    if (!isPlayerInSight && !isLosingPlayer)
+                    if (!_isPlayerInSight && !_isLosingPlayer)
                     {
                         LostPlayerAsync();
                     }
                     break;
 
                 case State.Stop:
-                    agent.ResetPath();
+                    _agent.ResetPath();
                     break;
             }
         }
@@ -121,53 +122,53 @@ namespace _8likeGame.Scripts.Entity
         private void MoveRandomPoint()
         {
             Transform nextMovePoint =
-                settingEntity.GetNextMovePoint();
+                _settingEntity.GetNextMovePoint();
 
             if (nextMovePoint == null)
                 return;
 
-            agent.speed = speed;
-            agent.SetDestination(nextMovePoint.position);
+            _agent.speed = _speed;
+            _agent.SetDestination(nextMovePoint.position);
 
-            state = State.Move;
+            _state = State.Move;
         }
 
-        private void PlayerEated()
+        private void PlayerEaten()
         {
-            dist = 1000;
-            state = State.Stop;
+            _dist = 1000;
+            _state = State.Stop;
         }
 
         private void StartChase()
         {
-            state = State.Chase;
-            agent.speed = chaseSpeed;
+            _state = State.Chase;
+            _agent.speed = _chaseSpeed;
         }
 
         private void ReStartMoving()
         {
-            state = State.Idle;
-            isPlayerInSight = false;
+            _state = State.Idle;
+            _isPlayerInSight = false;
         }
 
         private async void LostPlayerAsync()
         {
-            isLosingPlayer = true;
+            _isLosingPlayer = true;
 
             await UniTask.Delay(
-                System.TimeSpan.FromSeconds(chaseTime));
+                System.TimeSpan.FromSeconds(_chaseTime));
 
             // 途中でまた見つけたら追跡継続
-            if (playerDetector.isPlayerInSight(transform, out dist))
+            if (_playerDetector.IsPlayerInSight(transform, out _dist))
             {
-                isLosingPlayer = false;
+                _isLosingPlayer = false;
                 return;
             }
 
-            agent.speed = speed;
-            state = State.Idle;
+            _agent.speed = _speed;
+            _state = State.Idle;
 
-            isLosingPlayer = false;
+            _isLosingPlayer = false;
         }
     }
 }
